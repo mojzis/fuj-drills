@@ -29,4 +29,8 @@ the question.
 - [ ] The second drill, following `content/metodika.md`.
 - [ ] Try the site on a phone at the pitch: are the buttons big enough, and can the
       text be read in sunlight?
-- [ ] Maybe: export a drill as an MP4 or GIF to share in WhatsApp.
+
+## Ideas
+
+Bigger ideas (video/GIF export for WhatsApp, a drill editor) live in the ideas repo:
+`projects/fuj-drills/ideas/` in `mojzis/ideas`.
