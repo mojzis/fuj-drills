@@ -1,0 +1,54 @@
+// Writes static/drills/hody.json: one tiny scene per throw type for the gallery.
+// Run: node scripts/make-throws.mjs
+import { writeFileSync } from "node:fs";
+import { THROWS } from "../static/js/engine.js";
+
+const H = [18.5, 36];
+// target and average flight speed (m/s) per throw, right-handed thrower facing +y
+const SCENES = {
+  backhand: { to: [14, 53], speed: 12, text: "Plochý backhand praváka letí rovně a na konci letu se stáčí doleva (fade)." },
+  forehand: { to: [23, 53], speed: 12, text: "Plochý forehand praváka se na konci letu stáčí doprava." },
+  "backhand-around": { to: [9, 49], speed: 10.5, text: "Around: vykročit daleko do strany, pustit disk mimo dosah markera; s hyzerem letí ven a stáčí se zpátky." },
+  "forehand-around": { to: [28, 49], speed: 10.5, text: "Forehand around: totéž na forehandové straně – start ven, oblouk zpátky." },
+  "backhand-io": { to: [23, 54], speed: 11, text: "Inside-out: pustit těsně u markera s anhyzerem; disk začne dovnitř a stáčí se ven." },
+  "forehand-io": { to: [13, 54], speed: 11, text: "Forehand inside-out: začne dovnitř přes markera a stáčí se ven doleva." },
+  hammer: { to: [11, 51], speed: 8.5, text: "Hammer: nad hlavou, disk letí vysoko, otočí se vzhůru nohama a padá šikmo doleva – přes markera i lajnu." },
+  scoober: { to: [22.5, 43], speed: 7, text: "Scoober: krátký hod vzhůru nohama přes rameno, na krátkou vzdálenost přes markera." },
+};
+
+const variants = Object.entries(SCENES).map(([type, s]) => {
+  const dist = Math.hypot(s.to[0] - H[0], s.to[1] - H[1]);
+  const flight = Math.round((dist / s.speed) * 100) / 100;
+  const t0 = 1;
+  const t1 = t0 + flight;
+  // the receiver runs the last two metres into the catch
+  const dir = [s.to[0] - H[0], s.to[1] - H[1]].map((v) => v / dist);
+  const start = [s.to[0] + dir[0] * 2.5, s.to[1] + dir[1] * 2.5].map((v) => Math.round(v * 10) / 10);
+  return {
+    id: type,
+    title: THROWS[type].name,
+    tracks: {
+      H: [[0, ...H]],
+      M: [[0, H[0], H[1] + 1.1]],
+      R: [[0, ...start], [t0 - 0.2, ...start], [t1, ...s.to], [t1 + 0.5, s.to[0] - dir[0] * 0.8, s.to[1] - dir[1] * 0.8, "stop"]],
+    },
+    disc: [
+      { t: 0, hold: "H" },
+      { t: t0, throw: { from: "H", type, to: s.to, flight, catch: "R" } },
+    ],
+    phases: [{ start: 0, end: Math.round((t1 + 1.4) * 100) / 100, title: THROWS[type].name, text: s.text, focus: [] }],
+  };
+});
+
+const file = {
+  title: "Hody",
+  view: { x0: 5, x1: 32, y0: 32, y1: 57 },
+  actors: {
+    H: { team: "o", label: "H", name: "Házeč (pravák)" },
+    M: { team: "d", label: "M", name: "Marker" },
+    R: { team: "o", label: "R", name: "Chytač" },
+  },
+  variants,
+};
+writeFileSync(new URL("../static/drills/hody.json", import.meta.url), `${JSON.stringify(file, null, 1)}\n`);
+console.log(`wrote ${variants.length} throw scenes`);

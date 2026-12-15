@@ -1,0 +1,11 @@
+[project]
+name = "fuj-drills"
+version = "0.1.0"
+description = "Animated ultimate frisbee drills for juniors (deedum site)"
+requires-python = ">=3.13"
+dependencies = [
+    "deedum",
+]
+
+[tool.uv.sources]
+deedum = { git = "https://github.com/mojzis/deedum" }

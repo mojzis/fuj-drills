@@ -1,0 +1,360 @@
+{
+  "title": "Lajna: náběh s náznakem",
+  "level": "Level-0",
+  "view": {
+    "x0": 0,
+    "x1": 37,
+    "y0": 34,
+    "y1": 68
+  },
+  "actors": {
+    "H": {
+      "team": "o",
+      "label": "H",
+      "name": "Rozehrávač (handler)"
+    },
+    "D": {
+      "team": "o",
+      "label": "D",
+      "name": "Dump"
+    },
+    "C1": {
+      "team": "o",
+      "label": "1",
+      "name": "Nabíhač 1"
+    },
+    "C2": {
+      "team": "o",
+      "label": "2",
+      "name": "Nabíhač 2"
+    },
+    "C3": {
+      "team": "o",
+      "label": "3",
+      "name": "Nabíhač 3"
+    },
+    "C4": {
+      "team": "o",
+      "label": "4",
+      "name": "Nabíhač 4"
+    },
+    "C5": {
+      "team": "o",
+      "label": "5",
+      "name": "Nabíhač 5"
+    },
+    "M": {
+      "team": "d",
+      "label": "M",
+      "name": "Marker"
+    },
+    "DD": {
+      "team": "d",
+      "label": "d",
+      "name": "Obránce dumpu"
+    },
+    "O1": {
+      "team": "d",
+      "label": "1",
+      "name": "Obránce nabíhače 1"
+    },
+    "O2": {
+      "team": "d",
+      "label": "2",
+      "name": "Obránce 2"
+    },
+    "O3": {
+      "team": "d",
+      "label": "3",
+      "name": "Obránce 3"
+    },
+    "O4": {
+      "team": "d",
+      "label": "4",
+      "name": "Obránce 4"
+    },
+    "O5": {
+      "team": "d",
+      "label": "5",
+      "name": "Obránce 5"
+    }
+  },
+  "variants": [
+    {
+      "id": "otevrena",
+      "title": "A: náběh do otevřené",
+      "tracks": {
+        "H": [[0, 16, 40], [6.4, 16, 40], [9.6, 28.8, 40.6]],
+        "M": [[0, 15.6, 43], [1.2, 15.3, 41.1], [6.0, 15.3, 41.1], [6.3, 15.7, 41.2], [6.6, 15.7, 41.2], [9.8, 27.8, 41.9]],
+        "D": [[0, 19.5, 37], [7.4, 19.5, 37], [10, 21.5, 43]],
+        "DD": [[0, 20.3, 38.2], [7.6, 20.3, 38.2], [10, 22.3, 44.2]],
+        "C1": [[0, 17, 50], [3.0, 17, 50], [4.6, 21.5, 54.5, "stop"], [6.95, 24.2, 47.6], [7.8, 26.0, 43.0, "stop"]],
+        "O1": [[0, 17.8, 51], [3.25, 17.8, 51], [4.85, 22.3, 55.5, "stop"], [6.95, 24.6, 49.6], [8.1, 25.4, 44.3, "stop"]],
+        "C2": [[0, 17, 53], [7.2, 17, 53], [9.6, 19, 55]],
+        "O2": [[0, 17.8, 54], [7.4, 17.8, 54], [9.8, 19.8, 56]],
+        "C3": [[0, 17, 56], [7.3, 17, 56], [9.7, 19, 58]],
+        "O3": [[0, 17.8, 57], [7.5, 17.8, 57], [9.9, 19.8, 59]],
+        "C4": [[0, 17, 59], [7.4, 17, 59], [9.8, 19, 61]],
+        "O4": [[0, 17.8, 60], [7.6, 17.8, 60], [10, 19.8, 62]],
+        "C5": [[0, 17, 62], [7.5, 17, 62], [9.9, 19, 64]],
+        "O5": [[0, 17.8, 63], [7.7, 17.8, 63], [10, 19.8, 65]]
+      },
+      "disc": [
+        {
+          "t": 0,
+          "hold": "H"
+        },
+        {
+          "t": 6.0,
+          "throw": {
+            "from": "H",
+            "type": "forehand",
+            "to": [24.2, 47.6],
+            "flight": 0.95,
+            "catch": "C1"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "start": 0,
+          "end": 3.0,
+          "open": "right",
+          "title": "Rozestavení",
+          "text": "Lajna (stack) stojí uprostřed hřiště, začátek lajny 10 m od disku (v hale 7 m). Dump stojí za diskem v otevřené straně, zhruba 45° a 3–5 m. Marker si stoupne před rozehrávače tak, aby tělem zaclonil zavřenou stranu (vlevo). Obránci v poli stojí o kousek do otevřené a trochu za svým útočníkem.",
+          "focus": [
+            "M",
+            "D"
+          ],
+          "notes": [
+            {
+              "actor": "M",
+              "text": "zavírá levou stranu"
+            },
+            {
+              "actor": "D",
+              "text": "dump 45°"
+            }
+          ]
+        },
+        {
+          "start": 3.0,
+          "end": 4.6,
+          "open": "right",
+          "title": "Náznak od disku",
+          "text": "Nabíhač 1 vyrazí od disku, jako by chtěl na dlouhou. Obránce jde s ním – je mu za zády a hlídá hlavně prostor za ním.",
+          "focus": [
+            "C1",
+            "O1"
+          ],
+          "notes": [
+            {
+              "actor": "C1",
+              "text": "náznak na dlouhou"
+            }
+          ]
+        },
+        {
+          "start": 4.6,
+          "end": 6.0,
+          "open": "right",
+          "title": "Změna směru: náběh do otevřené",
+          "text": "Nabíhač zabrzdí (dupne) a vyrazí zpátky k disku do otevřené strany. Obránce reaguje se zpožděním a zůstává za ním – na úrovni Level-0 necháváme útočníka běžet k disku a bráníme hlavně dlouhou.",
+          "focus": [
+            "C1",
+            "O1"
+          ],
+          "notes": [
+            {
+              "actor": "C1",
+              "text": "STOP → k disku"
+            }
+          ]
+        },
+        {
+          "start": 6.0,
+          "end": 7.0,
+          "open": "right",
+          "title": "Přihrávka do otevřené",
+          "text": "Rozehrávač hází forehand do otevřené strany – před nabíhače, do místa, kam doběhne, ne tam, kde zrovna je. Marker hod do zavřené (break) nepustil, do otevřené hod zastavit nemá.",
+          "focus": [
+            "H",
+            "C1"
+          ],
+          "notes": [
+            {
+              "actor": "H",
+              "text": "forehand před hráče"
+            }
+          ]
+        },
+        {
+          "start": 7.0,
+          "end": 10.0,
+          "open": "right",
+          "title": "Chycení a posun lajny",
+          "text": "Nabíhač chytá a zastaví se. Jeho obránce je nový marker a zase zavírá levou stranu. Původní rozehrávač jde na dump nového hráče s diskem, lajna se posune, aby zase držela odstup ~10 m.",
+          "focus": [
+            "C1",
+            "O1",
+            "H"
+          ],
+          "notes": [
+            {
+              "actor": "O1",
+              "text": "nový marker"
+            },
+            {
+              "actor": "H",
+              "text": "nový dump"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "break",
+      "title": "B: marker se nechá nalákat → around",
+      "tracks": {
+        "H": [[0, 16, 40], [4.0, 16, 40], [4.5, 16.4, 40.1, "stop"], [5.3, 15.6, 40.0, "stop"], [7.0, 16, 40], [10, 11.6, 48]],
+        "M": [[0, 15.6, 43], [1.2, 15.3, 41.1], [4.4, 15.3, 41.1], [5.0, 16.8, 41.1, "stop"], [5.6, 16.5, 41.1], [6.8, 16.2, 41.4], [10, 12.4, 49.4]],
+        "D": [[0, 19.5, 37], [7.2, 19.5, 37], [10, 16.5, 44.5]],
+        "DD": [[0, 20.3, 38.2], [7.4, 20.3, 38.2], [10, 17.3, 45.7]],
+        "C1": [[0, 17, 50], [3.0, 17, 50], [4.2, 19.5, 47.5, "stop"], [6.65, 10.0, 50.5], [7.4, 8.6, 51.0, "stop"]],
+        "O1": [[0, 17.8, 51], [3.2, 17.8, 51], [4.45, 19.9, 48.6, "stop"], [6.65, 11.9, 49.9], [7.6, 8.2, 52.3, "stop"]],
+        "C2": [[0, 17, 53], [7.0, 17, 53], [10, 15, 57]],
+        "O2": [[0, 17.8, 54], [7.2, 17.8, 54], [10, 15.8, 58]],
+        "C3": [[0, 17, 56], [7.1, 17, 56], [10, 15, 60]],
+        "O3": [[0, 17.8, 57], [7.3, 17.8, 57], [10, 15.8, 61]],
+        "C4": [[0, 17, 59], [7.2, 17, 59], [10, 15, 63]],
+        "O4": [[0, 17.8, 60], [7.4, 17.8, 60], [10, 15.8, 64]],
+        "C5": [[0, 17, 62], [7.3, 17, 62], [10, 15, 66]],
+        "O5": [[0, 17.8, 63], [7.5, 17.8, 63], [10, 15.8, 67]]
+      },
+      "disc": [
+        {
+          "t": 0,
+          "hold": "H"
+        },
+        {
+          "t": 4.3,
+          "fake": {
+            "type": "forehand",
+            "to": [23, 47]
+          }
+        },
+        {
+          "t": 5.5,
+          "throw": {
+            "from": "H",
+            "type": "backhand-around",
+            "to": [10.0, 50.5],
+            "flight": 1.15,
+            "catch": "C1"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "start": 0,
+          "end": 3.0,
+          "open": "right",
+          "title": "Rozestavení",
+          "text": "Stejné jako ve variantě A: lajna 10 m od disku, dump vzadu v otevřené, marker zavírá levou (zavřenou) stranu.",
+          "focus": [
+            "M"
+          ],
+          "notes": [
+            {
+              "actor": "M",
+              "text": "zavírá levou stranu"
+            }
+          ]
+        },
+        {
+          "start": 3.0,
+          "end": 4.2,
+          "open": "right",
+          "title": "Náznak do otevřené",
+          "text": "Nabíhač 1 tentokrát naznačí náběh k disku do otevřené strany. Obránce jde s ním a drží se o kousek v otevřené.",
+          "focus": [
+            "C1",
+            "O1"
+          ],
+          "notes": [
+            {
+              "actor": "C1",
+              "text": "náznak do otevřené"
+            }
+          ]
+        },
+        {
+          "start": 4.2,
+          "end": 5.5,
+          "open": "right",
+          "title": "Marker se nechá nalákat",
+          "text": "Rozehrávač naznačí forehand do otevřené. Marker na to skočí a posune se do otevřené – zavřená strana teď není bráněná. Nabíhač mezitím zabrzdí a běží do zavřené. Jeho obránce ho jen stínuje asi 2 m za ním a naplno vyrazí, až když uvidí šanci na disk.",
+          "focus": [
+            "M",
+            "H",
+            "C1",
+            "O1"
+          ],
+          "notes": [
+            {
+              "actor": "M",
+              "text": "nalákaný do otevřené"
+            },
+            {
+              "actor": "C1",
+              "text": "do zavřené"
+            },
+            {
+              "actor": "O1",
+              "text": "stínuje"
+            }
+          ]
+        },
+        {
+          "start": 5.5,
+          "end": 6.7,
+          "open": "right",
+          "title": "Break: backhand around",
+          "text": "Rozehrávač vykročí daleko doleva kolem markera a hází backhand around (outside-in, s hyzerem). Disk letí ven, mimo dosah markerových rukou, a v druhé půlce letu se stáčí zpátky doleva, do zavřené strany k nabíhači. To je break – hod do strany, kterou měl marker bránit.",
+          "focus": [
+            "H",
+            "M",
+            "C1"
+          ],
+          "notes": [
+            {
+              "actor": "H",
+              "text": "vykročit + around"
+            }
+          ]
+        },
+        {
+          "start": 6.7,
+          "end": 10.0,
+          "open": "right",
+          "title": "Chycení a posun",
+          "text": "Nabíhač chytá v zavřené straně. Obránce se stává markerem a zase zavírá levou stranu. Rozehrávač jde na dump, lajna se posune k novému disku. Pro obranu: tohle je přesně to, čemu má marker zabránit – nenechat se nalákat do otevřené.",
+          "focus": [
+            "C1",
+            "O1"
+          ],
+          "notes": [
+            {
+              "actor": "O1",
+              "text": "nový marker"
+            },
+            {
+              "actor": "H",
+              "text": "dump"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

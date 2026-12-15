@@ -1,0 +1,596 @@
+{
+ "title": "Hody",
+ "view": {
+  "x0": 5,
+  "x1": 32,
+  "y0": 32,
+  "y1": 57
+ },
+ "actors": {
+  "H": {
+   "team": "o",
+   "label": "H",
+   "name": "Házeč (pravák)"
+  },
+  "M": {
+   "team": "d",
+   "label": "M",
+   "name": "Marker"
+  },
+  "R": {
+   "team": "o",
+   "label": "R",
+   "name": "Chytač"
+  }
+ },
+ "variants": [
+  {
+   "id": "backhand",
+   "title": "Backhand",
+   "tracks": {
+    "H": [
+     [
+      0,
+      18.5,
+      36
+     ]
+    ],
+    "M": [
+     [
+      0,
+      18.5,
+      37.1
+     ]
+    ],
+    "R": [
+     [
+      0,
+      13.4,
+      55.4
+     ],
+     [
+      0.8,
+      13.4,
+      55.4
+     ],
+     [
+      2.4699999999999998,
+      14,
+      53
+     ],
+     [
+      2.9699999999999998,
+      14.204714048253026,
+      52.22663581771079,
+      "stop"
+     ]
+    ]
+   },
+   "disc": [
+    {
+     "t": 0,
+     "hold": "H"
+    },
+    {
+     "t": 1,
+     "throw": {
+      "from": "H",
+      "type": "backhand",
+      "to": [
+       14,
+       53
+      ],
+      "flight": 1.47,
+      "catch": "R"
+     }
+    }
+   ],
+   "phases": [
+    {
+     "start": 0,
+     "end": 3.87,
+     "title": "Backhand",
+     "text": "Plochý backhand praváka letí rovně a na konci letu se stáčí doleva (fade).",
+     "focus": []
+    }
+   ]
+  },
+  {
+   "id": "forehand",
+   "title": "Forehand",
+   "tracks": {
+    "H": [
+     [
+      0,
+      18.5,
+      36
+     ]
+    ],
+    "M": [
+     [
+      0,
+      18.5,
+      37.1
+     ]
+    ],
+    "R": [
+     [
+      0,
+      23.6,
+      55.4
+     ],
+     [
+      0.8,
+      23.6,
+      55.4
+     ],
+     [
+      2.4699999999999998,
+      23,
+      53
+     ],
+     [
+      2.9699999999999998,
+      22.795285951746973,
+      52.22663581771079,
+      "stop"
+     ]
+    ]
+   },
+   "disc": [
+    {
+     "t": 0,
+     "hold": "H"
+    },
+    {
+     "t": 1,
+     "throw": {
+      "from": "H",
+      "type": "forehand",
+      "to": [
+       23,
+       53
+      ],
+      "flight": 1.47,
+      "catch": "R"
+     }
+    }
+   ],
+   "phases": [
+    {
+     "start": 0,
+     "end": 3.87,
+     "title": "Forehand",
+     "text": "Plochý forehand praváka se na konci letu stáčí doprava.",
+     "focus": []
+    }
+   ]
+  },
+  {
+   "id": "backhand-around",
+   "title": "Backhand around (OI, hyzer)",
+   "tracks": {
+    "H": [
+     [
+      0,
+      18.5,
+      36
+     ]
+    ],
+    "M": [
+     [
+      0,
+      18.5,
+      37.1
+     ]
+    ],
+    "R": [
+     [
+      0,
+      7.5,
+      51
+     ],
+     [
+      0.8,
+      7.5,
+      51
+     ],
+     [
+      2.5300000000000002,
+      9,
+      49
+     ],
+     [
+      3.0300000000000002,
+      9.472013271473848,
+      48.35408710219368,
+      "stop"
+     ]
+    ]
+   },
+   "disc": [
+    {
+     "t": 0,
+     "hold": "H"
+    },
+    {
+     "t": 1,
+     "throw": {
+      "from": "H",
+      "type": "backhand-around",
+      "to": [
+       9,
+       49
+      ],
+      "flight": 1.53,
+      "catch": "R"
+     }
+    }
+   ],
+   "phases": [
+    {
+     "start": 0,
+     "end": 3.93,
+     "title": "Backhand around (OI, hyzer)",
+     "text": "Around: vykročit daleko do strany, pustit disk mimo dosah markera; s hyzerem letí ven a stáčí se zpátky.",
+     "focus": []
+    }
+   ]
+  },
+  {
+   "id": "forehand-around",
+   "title": "Forehand around (OI, hyzer)",
+   "tracks": {
+    "H": [
+     [
+      0,
+      18.5,
+      36
+     ]
+    ],
+    "M": [
+     [
+      0,
+      18.5,
+      37.1
+     ]
+    ],
+    "R": [
+     [
+      0,
+      29.5,
+      51
+     ],
+     [
+      0.8,
+      29.5,
+      51
+     ],
+     [
+      2.5300000000000002,
+      28,
+      49
+     ],
+     [
+      3.0300000000000002,
+      27.52798672852615,
+      48.35408710219368,
+      "stop"
+     ]
+    ]
+   },
+   "disc": [
+    {
+     "t": 0,
+     "hold": "H"
+    },
+    {
+     "t": 1,
+     "throw": {
+      "from": "H",
+      "type": "forehand-around",
+      "to": [
+       28,
+       49
+      ],
+      "flight": 1.53,
+      "catch": "R"
+     }
+    }
+   ],
+   "phases": [
+    {
+     "start": 0,
+     "end": 3.93,
+     "title": "Forehand around (OI, hyzer)",
+     "text": "Forehand around: totéž na forehandové straně – start ven, oblouk zpátky.",
+     "focus": []
+    }
+   ]
+  },
+  {
+   "id": "backhand-io",
+   "title": "Backhand inside-out (IO, anhyzer)",
+   "tracks": {
+    "H": [
+     [
+      0,
+      18.5,
+      36
+     ]
+    ],
+    "M": [
+     [
+      0,
+      18.5,
+      37.1
+     ]
+    ],
+    "R": [
+     [
+      0,
+      23.6,
+      56.4
+     ],
+     [
+      0.8,
+      23.6,
+      56.4
+     ],
+     [
+      2.69,
+      23,
+      54
+     ],
+     [
+      3.19,
+      22.805971499970934,
+      53.223885999883734,
+      "stop"
+     ]
+    ]
+   },
+   "disc": [
+    {
+     "t": 0,
+     "hold": "H"
+    },
+    {
+     "t": 1,
+     "throw": {
+      "from": "H",
+      "type": "backhand-io",
+      "to": [
+       23,
+       54
+      ],
+      "flight": 1.69,
+      "catch": "R"
+     }
+    }
+   ],
+   "phases": [
+    {
+     "start": 0,
+     "end": 4.09,
+     "title": "Backhand inside-out (IO, anhyzer)",
+     "text": "Inside-out: pustit těsně u markera s anhyzerem; disk začne dovnitř a stáčí se ven.",
+     "focus": []
+    }
+   ]
+  },
+  {
+   "id": "forehand-io",
+   "title": "Forehand inside-out (IO, anhyzer)",
+   "tracks": {
+    "H": [
+     [
+      0,
+      18.5,
+      36
+     ]
+    ],
+    "M": [
+     [
+      0,
+      18.5,
+      37.1
+     ]
+    ],
+    "R": [
+     [
+      0,
+      12.3,
+      56.4
+     ],
+     [
+      0.8,
+      12.3,
+      56.4
+     ],
+     [
+      2.71,
+      13,
+      54
+     ],
+     [
+      3.21,
+      13.233774828479216,
+      53.23491874315893,
+      "stop"
+     ]
+    ]
+   },
+   "disc": [
+    {
+     "t": 0,
+     "hold": "H"
+    },
+    {
+     "t": 1,
+     "throw": {
+      "from": "H",
+      "type": "forehand-io",
+      "to": [
+       13,
+       54
+      ],
+      "flight": 1.71,
+      "catch": "R"
+     }
+    }
+   ],
+   "phases": [
+    {
+     "start": 0,
+     "end": 4.11,
+     "title": "Forehand inside-out (IO, anhyzer)",
+     "text": "Forehand inside-out: začne dovnitř přes markera a stáčí se ven doleva.",
+     "focus": []
+    }
+   ]
+  },
+  {
+   "id": "hammer",
+   "title": "Hammer (overhead)",
+   "tracks": {
+    "H": [
+     [
+      0,
+      18.5,
+      36
+     ]
+    ],
+    "M": [
+     [
+      0,
+      18.5,
+      37.1
+     ]
+    ],
+    "R": [
+     [
+      0,
+      9.9,
+      53.2
+     ],
+     [
+      0.8,
+      9.9,
+      53.2
+     ],
+     [
+      2.9699999999999998,
+      11,
+      51
+     ],
+     [
+      3.4699999999999998,
+      11.357770876399966,
+      50.284458247200064,
+      "stop"
+     ]
+    ]
+   },
+   "disc": [
+    {
+     "t": 0,
+     "hold": "H"
+    },
+    {
+     "t": 1,
+     "throw": {
+      "from": "H",
+      "type": "hammer",
+      "to": [
+       11,
+       51
+      ],
+      "flight": 1.97,
+      "catch": "R"
+     }
+    }
+   ],
+   "phases": [
+    {
+     "start": 0,
+     "end": 4.37,
+     "title": "Hammer (overhead)",
+     "text": "Hammer: nad hlavou, disk letí vysoko, otočí se vzhůru nohama a padá šikmo doleva – přes markera i lajnu.",
+     "focus": []
+    }
+   ]
+  },
+  {
+   "id": "scoober",
+   "title": "Scoober",
+   "tracks": {
+    "H": [
+     [
+      0,
+      18.5,
+      36
+     ]
+    ],
+    "M": [
+     [
+      0,
+      18.5,
+      37.1
+     ]
+    ],
+    "R": [
+     [
+      0,
+      23.7,
+      45.2
+     ],
+     [
+      0.8,
+      23.7,
+      45.2
+     ],
+     [
+      2.15,
+      22.5,
+      43
+     ],
+     [
+      2.65,
+      22.10308884931453,
+      42.30540548630043,
+      "stop"
+     ]
+    ]
+   },
+   "disc": [
+    {
+     "t": 0,
+     "hold": "H"
+    },
+    {
+     "t": 1,
+     "throw": {
+      "from": "H",
+      "type": "scoober",
+      "to": [
+       22.5,
+       43
+      ],
+      "flight": 1.15,
+      "catch": "R"
+     }
+    }
+   ],
+   "phases": [
+    {
+     "start": 0,
+     "end": 3.55,
+     "title": "Scoober",
+     "text": "Scoober: krátký hod vzhůru nohama přes rameno, na krátkou vzdálenost přes markera.",
+     "focus": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+title = "FUJ drills"
+description = "Animované drilly a taktika ultimate frisbee pro juniory: tečky místo hráčů, skutečné dráhy disku, fáze s popisem."
+base_url = "https://mojzis.github.io"
+base_path = "/fuj-drills/"
+lang = "cs"
+favicon = "icon.svg"
+theme_color = "#3f8a31"

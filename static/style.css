@@ -1,0 +1,116 @@
+:root {
+  --ink: #1f2a1f;
+  --muted: #5c6b5c;
+  --paper: #fbfaf5;
+  --accent: #f76707;
+  --def: #364fc7;
+  --line: #e4e1d3;
+  --radius: 14px;
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+html body { margin: 0; max-width: none; padding: 0; font: inherit; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 1rem 1.2rem 3rem; }
+header.site { display: flex; gap: 1.2rem; align-items: baseline; flex-wrap: wrap; padding: 0.8rem 0 1.2rem; }
+header.site .brand { font-weight: 800; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
+header.site .brand b { color: var(--accent); }
+header.site nav a { color: var(--muted); margin-right: 1rem; text-decoration: none; }
+header.site nav a:hover { color: var(--ink); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0.2rem 0 0.6rem; }
+.lead { color: var(--muted); font-size: 1.1rem; max-width: 46rem; }
+article.prose { max-width: 46rem; }
+article.prose h2 { margin-top: 2.2rem; }
+code { background: #efecdf; padding: 0.05em 0.3em; border-radius: 4px; font-size: 0.9em; }
+pre { background: #efecdf; padding: 0.8rem 1rem; border-radius: 8px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+.cards a { display: block; padding: 1rem 1.1rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none; }
+.cards a:hover { border-color: var(--accent); }
+.cards small { color: var(--muted); display: block; }
+
+/* ---------------------------------------------------------------- player */
+.drill { display: grid; gap: 1rem 1.4rem; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; margin: 1rem 0 2rem; }
+.drill-tabs { grid-column: 1 / -1; }
+.drill-main { display: grid; gap: 0.7rem; }
+.drill-side { display: grid; gap: 0.9rem; position: sticky; top: 1rem; }
+.drill-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.drill-tabs button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 0.35rem 0.9rem; font: inherit; cursor: pointer; }
+.drill-tabs button[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.drill-svg { width: 100%; height: auto; display: block; border-radius: var(--radius); box-shadow: 0 6px 24px rgba(30, 60, 20, 0.18); background: #3a7d2c; touch-action: manipulation; }
+.drill-phase { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1.1rem; min-height: 11rem; }
+.drill-phase h3 { margin: 0.1rem 0 0.4rem; font-size: 1.25rem; }
+.drill-phase p { margin: 0; }
+.drill-phase-n { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.drill-phases { margin: 0; padding-left: 1.4rem; color: var(--muted); }
+.drill-phases button { background: none; border: 0; font: inherit; color: inherit; padding: 0.1rem 0; cursor: pointer; text-align: left; }
+.drill-phases li.on { color: var(--ink); font-weight: 700; }
+.drill-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; }
+.drill-controls > button { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 1.1rem; cursor: pointer; }
+.drill-controls > button.drill-play { width: 3.2rem; height: 3.2rem; background: var(--accent); color: #fff; border: 0; font-size: 1.3rem; box-shadow: 0 3px 10px rgba(247, 103, 7, 0.35); }
+.drill-bar { position: relative; flex: 1 1 220px; height: 1.6rem; cursor: pointer; touch-action: none; }
+.drill-bar-segs { position: absolute; inset: 0.45rem 0; display: flex; gap: 3px; }
+.drill-bar-segs .seg { background: #dcd8c6; border-radius: 4px; transition: background 0.2s; }
+.drill-bar-segs .seg.on { background: #ffc078; }
+.drill-bar-head { position: absolute; top: 0; width: 4px; height: 100%; margin-left: -2px; background: var(--ink); border-radius: 2px; pointer-events: none; }
+.drill-speeds { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+.drill-speeds button { border: 0; background: none; font: inherit; font-size: 0.9rem; padding: 0.35rem 0.6rem; cursor: pointer; }
+.drill-speeds button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.drill-opts { display: flex; gap: 0.9rem; font-size: 0.9rem; color: var(--muted); }
+.drill-clock { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; min-width: 3.5rem; }
+.drill-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.85rem; color: var(--muted); }
+.drill-legend i { display: inline-block; vertical-align: middle; margin-right: 0.25rem; }
+.drill-legend .dot { width: 0.9rem; height: 0.9rem; border-radius: 50%; }
+.drill-legend .dot.o { background: #f76707; }
+.drill-legend .dot.d { background: #364fc7; }
+.drill-legend .disc { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: #fff3bf; border: 2px solid #fab005; }
+.drill-legend .path { width: 1.4rem; border-top: 3px dotted #fff; outline: 4px solid #3a7d2c; }
+.drill-legend .zone { width: 1rem; height: 0.8rem; border-radius: 3px; }
+.drill-legend .zone.open { background: #8ce99a; }
+.drill-legend .zone.closed { background: #ffa8a8; }
+@media (max-width: 760px) {
+  .drill { grid-template-columns: 1fr; }
+  .drill-side { position: static; }
+  .drill-phase { min-height: 0; }
+}
+/* compact (gallery) */
+.drill.drill-compact { grid-template-columns: 1fr; margin: 0; }
+.drill-compact .drill-controls > button.drill-play { width: 2.4rem; height: 2.4rem; font-size: 1rem; }
+.drill-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem; }
+.drill-card { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem; }
+.drill-card figcaption { font-size: 0.92rem; margin-top: 0.5rem; color: var(--muted); }
+.drill-card figcaption strong { color: var(--ink); display: block; }
+
+/* svg scene */
+.grass-out { fill: #2f6b23; }
+.grass { fill: #3f8a31; }
+.stripe { fill: #469636; }
+.line { stroke: #f8f9fa; stroke-width: 0.18; opacity: 0.9; }
+.zone-open { fill: #b2f2bb; opacity: 0.16; }
+.zone-closed { fill: #ff8787; opacity: 0.16; }
+.zone-label { fill: #fff; opacity: 0.55; font-size: 1.05px; font-weight: 800; text-anchor: middle; letter-spacing: 0.12px; }
+.attack-dir line { stroke: #fff; stroke-width: 0.22; opacity: 0.6; color: #fff; }
+.shadow { fill: rgba(0, 0, 0, 0.22); }
+.actor { transition: opacity 0.3s; }
+.actor.dim { opacity: 0.5; }
+.actor .body { stroke: rgba(255, 255, 255, 0.9); stroke-width: 0.1; }
+.actor .nose { fill: rgba(255, 255, 255, 0.85); }
+.actor .label { fill: #fff; font-size: 0.72px; font-weight: 800; text-anchor: middle; pointer-events: none; }
+.actor .focus-ring { fill: none; stroke: #fff; stroke-width: 0.12; opacity: 0; }
+.actor.focused .focus-ring { opacity: 0.85; animation: pulse 1.4s ease-in-out infinite; transform-origin: 0 0; }
+@keyframes pulse { 50% { transform: scale(1.18); opacity: 0.35; } }
+.actor .arms { stroke: #dbe4ff; stroke-width: 0.2; stroke-linecap: round; fill: none; }
+.run-ahead { fill: none; stroke: #fff; stroke-width: 0.17; stroke-dasharray: 0.05 0.42; stroke-linecap: round; opacity: 0.9; color: #fff; }
+.run-ahead.team-d { stroke: #bac8ff; color: #bac8ff; }
+.run-past { fill: none; stroke: #fff; stroke-width: 0.12; opacity: 0.35; }
+.throw-preview { fill: none; stroke: #ffe066; stroke-width: 0.14; stroke-dasharray: 0.45 0.3; opacity: 0.85; color: #ffe066; }
+.throw-label { fill: #fff3bf; font-size: 0.78px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: rgba(0, 0, 0, 0.35); stroke-width: 0.18px; }
+.disc-shadow { fill: #000; }
+.disc-body { stroke: #f59f00; stroke-width: 0.07; }
+.disc-ring { fill: none; stroke: #fab005; stroke-width: 0.05; }
+.disc-spin { stroke: #f08c00; stroke-width: 0.06; }
+.disc.flipped .disc-body { fill: #e9ecef; stroke: #868e96; }
+.disc-trail { fill: none; stroke: #fff3bf; stroke-width: 0.13; opacity: 0.7; stroke-linecap: round; }
+.note rect { fill: rgba(20, 30, 20, 0.78); }
+.note text { fill: #fff; font-size: 0.7px; font-weight: 600; text-anchor: middle; }
+.stall { fill: #fff; font-size: 0.62px; font-weight: 700; opacity: 0.85; }
