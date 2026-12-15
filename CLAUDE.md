@@ -3,6 +3,28 @@
 Static deedum site with a dependency-free JS drill player. Site text is Czech; code and
 comments English.
 
+## Start here
+
+- `TODO.md`: open questions for the coach (Jonáš) and next steps. Record answers there.
+- `content/metodika.md`: how a helpful animation looks, how to add a drill, the data
+  format. `static/drills/lajna-nabeh.json` is the worked example.
+- `THROWS` in `static/js/engine.js`: every throw type and which way it curves. When the
+  coach corrects the throwing terminology or a curve, change it there (and the test in
+  `tests/engine.test.mjs`); the Hody page and every drill follow.
+- Needs `node` (tests) and `uv` (site). Preview: `uv run deedum serve` prints the local
+  URL to open.
+
+## Workflow
+
+- Work on a branch and open a PR. CI (`.github/workflows/pages.yml`) runs the tests and
+  builds the site; merging to `main` deploys to https://mojzis.github.io/fuj-drills/.
+- Without a browser, the tests are the check: they validate every drill. With one, look
+  at each phase at 0.25x and 1x before asking for review.
+- The tactics book (Google Doc) is private: don't link it or copy it wholesale into the
+  public site.
+
+## Rules
+
 - Adding or changing a drill: follow `content/metodika.md` (principles, workflow, data
   format). Terminology comes from Jonáš's tactics book: otevřená/zavřená strana, break,
   dump, lajna, marker, stall, náběh s náznakem.
