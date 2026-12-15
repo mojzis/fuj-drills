@@ -83,7 +83,6 @@ Animace nemá být pěkný film. Má hráčům ukázat **rozhodnutí a načasov�
 - `disc`: `hold` = kdo má disk, `fake` = naznačený hod (ruka jde k místu odhodu), `throw` = hod. Typy hodů: `backhand`, `forehand`, `backhand-around`, `forehand-around`, `backhand-io`, `forehand-io`, `hammer`, `scoober`, `huck`.
 - `phases`: navazují na sebe bez mezer. `open` = otevřená strana (`right` / `left`), `focus` = zvýraznění hráči, `notes` = bubliny.
 
-## K ověření s Jonášem
+## Otevřené otázky
 
-- Around = outside-in s hyzerem, inside-out s anhyzerem. Tak to popisuje běžná anglická terminologie. Článek na fyft.cz popisuje náklon jinými slovy, tak ať trenér potvrdí, že oblouky v [Hodech](../hody/) vypadají jako na hřišti.
-- Odstupy (lajna 10 m, dump 3–5 m) a reakční časy jsou výchozí odhady pro juniory.
+Terminologie hodů (around, inside-out) a výchozí odstupy a časy čekají na potvrzení od trenéra. Seznam otázek je v souboru `TODO.md` v repu.
