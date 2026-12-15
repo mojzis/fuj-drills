@@ -14,7 +14,7 @@ html body { margin: 0; max-width: none; padding: 0; font: inherit; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 1rem 1.2rem 3rem; }
 header.site { display: flex; gap: 1.2rem; align-items: baseline; flex-wrap: wrap; padding: 0.8rem 0 1.2rem; }
 header.site .brand { font-weight: 800; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
-header.site .brand b { color: var(--accent); }
+header.site .brand b { color: #3f8a31; }
 header.site nav a { color: var(--muted); margin-right: 1rem; text-decoration: none; }
 header.site nav a:hover { color: var(--ink); }
 h1 { font-size: 2rem; line-height: 1.2; margin: 0.2rem 0 0.6rem; }
