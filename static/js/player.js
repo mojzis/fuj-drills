@@ -36,6 +36,10 @@ class DrillPlayer {
     this.t = 0;
     this.buildShell();
     this.load(0);
+    new ResizeObserver(() => {
+      this.fitView();
+      this.render();
+    }).observe(this.svg);
     (window.drills ??= []).push(this);
     if (this.compact) this.autoplayWhenVisible();
   }
@@ -58,6 +62,7 @@ class DrillPlayer {
     this.svg = el("svg", { class: "drill-svg", role: "img" }, stageWrap);
     this.controls = html("div", { class: "drill-controls" }, main);
     this.buildControls();
+    if (!this.compact) this.buildFullscreen(stageWrap);
     if (!this.compact) {
       const side = html("div", { class: "drill-side" }, r);
       this.phaseBox = html("div", { class: "drill-phase", "aria-live": "polite" }, side);
@@ -112,6 +117,7 @@ class DrillPlayer {
         this.render();
       });
       this.clock = html("span", { class: "drill-clock" }, c);
+      btn("⛶", "Celá obrazovka (f)", () => (this.full ? this.exitFull() : this.enterFull()), "drill-full-btn");
       document.addEventListener("keydown", (e) => {
         if (e.target.closest("input, textarea, select")) return;
         if (e.key === " ") {
@@ -119,9 +125,64 @@ class DrillPlayer {
           this.toggle();
         } else if (e.key === "ArrowRight") this.stepPhase(1);
         else if (e.key === "ArrowLeft") this.stepPhase(-1);
+        else if (e.key === "f") this.full ? this.exitFull() : this.enterFull();
+        else if (e.key === "Escape" && this.full) this.exitFull();
       });
     }
     this.setSpeed(this.speed);
+  }
+
+  // Full screen: the field fills the screen; on top a chip with the current phase
+  // (tap it for the description) and a close button; the controls sit over the
+  // bottom of the field and fade out while playing until the field is tapped.
+  // iPhone Safari has no element fullscreen, so it is a fixed overlay, and the
+  // real Fullscreen API is used on top where the browser has it.
+  buildFullscreen(stage) {
+    const top = html("div", { class: "drill-topbar" }, stage);
+    this.chip = html("button", { type: "button", class: "drill-chip", title: "Popis fáze" }, top);
+    this.chip.addEventListener("click", () => this.root.classList.toggle("show-text"));
+    const close = html("button", { type: "button", class: "drill-close", title: "Zavřít (Esc)" }, top, "✕");
+    close.addEventListener("click", () => this.exitFull());
+    this.sheet = html("div", { class: "drill-sheet" }, stage);
+    this.sheet.addEventListener("click", () => this.root.classList.remove("show-text"));
+    this.svg.addEventListener("click", () => {
+      if (!this.full) return;
+      this.root.classList.toggle("idle");
+      this.wake(!this.root.classList.contains("idle"));
+    });
+    this.controls.addEventListener("pointerdown", () => this.wake());
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && this.full && this.nativeFull) this.exitFull();
+    });
+  }
+
+  enterFull() {
+    this.full = true;
+    this.root.classList.add("drill-full");
+    document.documentElement.classList.add("drill-noscroll");
+    this.nativeFull = false;
+    this.root.requestFullscreen?.().then(
+      () => (this.nativeFull = true),
+      () => {},
+    );
+    this.wake();
+  }
+
+  exitFull() {
+    this.full = false;
+    this.root.classList.remove("drill-full", "idle", "show-text");
+    document.documentElement.classList.remove("drill-noscroll");
+    if (document.fullscreenElement) document.exitFullscreen?.();
+  }
+
+  // Shows the controls, and hides them again after a while if still playing.
+  wake(show = true) {
+    clearTimeout(this.idleTimer);
+    if (show) this.root.classList.remove("idle");
+    if (!this.full) return;
+    this.idleTimer = setTimeout(() => {
+      if (this.playing && this.full) this.root.classList.add("idle");
+    }, 2500);
   }
 
   buildLegend(r) {
@@ -155,7 +216,8 @@ class DrillPlayer {
     const w = v.x1 - v.x0;
     const h = v.y1 - v.y0;
     const pad = 1.2;
-    svg.setAttribute("viewBox", `${-pad} ${-pad} ${w + 2 * pad} ${h + 2 * pad}`);
+    this.fullBox = [-pad, -pad, w + 2 * pad, h + 2 * pad];
+    this.fitView();
     svg.setAttribute("aria-label", this.drill.title);
     const defs = el("defs", {}, svg);
     defs.innerHTML = `
@@ -256,6 +318,7 @@ class DrillPlayer {
     this.playing = true;
     this.stopAt = this.pauseAtPhaseEnd ? this.drill.phases[phaseAt(this.c, this.t + 1e-3)].end : Infinity;
     this.playBtn.textContent = "⏸";
+    if (this.full) this.wake();
     this.last = performance.now();
     const tick = (now) => {
       if (!this.playing) return;
@@ -286,6 +349,7 @@ class DrillPlayer {
     this.playing = false;
     cancelAnimationFrame(this.raf);
     if (this.playBtn) this.playBtn.textContent = "▶";
+    if (this.full) this.wake();
   }
 
   stepPhase(d) {
@@ -321,8 +385,37 @@ class DrillPlayer {
     return this.view.y1 - y;
   }
 
+  // In full screen on a narrow (portrait) screen, crop the sides of the field to
+  // where players and the disc actually go, so the action is bigger.
+  fitView() {
+    if (!this.fullBox) return;
+    let [x, y, w, h] = this.fullBox;
+    const stage = this.svg.parentElement;
+    if (this.full && stage.clientWidth && stage.clientWidth / stage.clientHeight < w / h) {
+      const xs = Object.values(this.c.tracks).flatMap((tr) => tr.pts.map((p) => p.x));
+      for (const f of this.c.flights) xs.push(...f.samples.map((q) => q.x));
+      const lo = Math.max(x, this.X(Math.min(...xs)) - 3);
+      const hi = Math.min(x + w, this.X(Math.max(...xs)) + 3);
+      // no narrower than the screen needs, centred on the action
+      const need = Math.max(hi - lo, (h * stage.clientWidth) / stage.clientHeight);
+      const cx = Math.min(Math.max((lo + hi) / 2, x + need / 2), x + w - need / 2);
+      if (need < w) [x, w] = [cx - need / 2, need];
+    }
+    this.svg.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
+  }
+
+  // Dots and labels are sized in field metres; on a small screen a metre is only a
+  // few pixels, so they grow (up to 1.8x) to stay readable.
+  sizeFactor() {
+    const w = this.svg.clientWidth;
+    if (!w) return 1;
+    const view = this.svg.viewBox.baseVal?.width || this.view.x1 - this.view.x0 + 2.4;
+    return Math.min(1.8, Math.max(1, 15 / (w / view)));
+  }
+
   render() {
     const t = this.t;
+    this.k = this.sizeFactor();
     const c = this.c;
     const pi = phaseAt(c, t + 1e-3 > c.duration ? t : t + 1e-3);
     const phase = this.drill.phases[pi];
@@ -360,7 +453,7 @@ class DrillPlayer {
       const bob = 1 + Math.min(0.06, speed * 0.008) * Math.sin(t * 18);
       const X = this.X(p.x);
       const Y = this.Y(p.y);
-      a.g.setAttribute("transform", `translate(${X} ${Y}) scale(${bob})`);
+      a.g.setAttribute("transform", `translate(${X} ${Y}) scale(${bob * this.k})`);
       a.body.setAttribute("transform", `rotate(${(a.heading * 180) / Math.PI})`);
       a.shadow.setAttribute("cx", X + 0.15);
       a.shadow.setAttribute("cy", Y + 0.35);
@@ -472,8 +565,9 @@ class DrillPlayer {
       const p = this.c.pos(id, t);
       return { x: this.X(p.x), y: this.Y(p.y) };
     });
-    const W = this.view.x1 - this.view.x0;
-    const H = this.view.y1 - this.view.y0;
+    // keep labels inside what is on screen (the view may be cropped)
+    const vb = this.svg.viewBox.baseVal;
+    const [VX, VY, VW, VH] = [vb.x, vb.y, vb.width, vb.height];
     const placed = [];
     const overlap = (a, b) =>
       Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
@@ -483,25 +577,28 @@ class DrillPlayer {
       const ay = this.Y(p.y);
       const small = lb.cls === "stall-note";
       const g = el("g", { class: lb.cls, opacity: small ? 1 : Math.max(0, fade) }, L);
-      const bg = el("rect", { rx: small ? 0.4 : 0.55 }, g);
+      const k = this.k;
+      const bg = el("rect", { rx: (small ? 0.4 : 0.55) * k }, g);
       const txt = el("text", {}, g);
       txt.textContent = lb.text;
-      const w = (txt.getComputedTextLength?.() || lb.text.length * 0.4) + (small ? 0.6 : 0.9);
-      const h = small ? 0.9 : 1.15;
-      const side = w / 2 + 1.0;
+      txt.setAttribute("font-size", (small ? 0.58 : 0.7) * k);
+      const w = (txt.getComputedTextLength?.() || lb.text.length * 0.4) + (small ? 0.6 : 0.9) * k;
+      const h = (small ? 0.9 : 1.15) * k;
+      const side = w / 2 + 1.0 * k;
       const spots = [
         [0, -1.7], [0, 1.9], [side, 0], [-side, 0],
         [side - 0.6, -1.6], [-side + 0.6, -1.6], [side - 0.6, 1.8], [-side + 0.6, 1.8],
         [0, -3.1], [0, 3.3], [side + 1.2, -2.4], [-side - 1.2, -2.4],
-      ];
+      ].map(([dx, dy]) => [dx, dy * k]);
       let best = null;
       for (const [dx, dy] of spots) {
-        const cx = Math.min(W - w / 2, Math.max(w / 2, ax + dx));
-        const cy = Math.min(H - h / 2, Math.max(h / 2, ay + dy));
+        const cx = Math.min(VX + VW - w / 2, Math.max(VX + w / 2, ax + dx));
+        const cy = Math.min(VY + VH - h / 2, Math.max(VY + h / 2, ay + dy));
         const box = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 };
         let cost = 0;
         for (const b of placed) cost += overlap(box, b) * 10;
-        for (const d of dots) cost += overlap(box, { x0: d.x - 0.75, x1: d.x + 0.75, y0: d.y - 0.75, y1: d.y + 0.75 }) * 4;
+        const r = 0.75 * k;
+        for (const d of dots) cost += overlap(box, { x0: d.x - r, x1: d.x + r, y0: d.y - r, y1: d.y + r }) * 4;
         cost += Math.hypot(dx, dy) * 0.02; // prefer the closer spot when both are free
         if (!best || cost < best.cost) best = { cost, box, cx, cy };
         if (cost < 0.1) break;
@@ -554,6 +651,14 @@ class DrillPlayer {
       html("div", { class: "drill-phase-n" }, this.phaseBox, `Fáze ${pi + 1} / ${this.drill.phases.length}`);
       html("h3", {}, this.phaseBox, phase.title);
       html("p", {}, this.phaseBox, phase.text);
+      const n = `${pi + 1}/${this.drill.phases.length}`;
+      this.chip.replaceChildren();
+      html("span", { class: "n" }, this.chip, n);
+      html("span", {}, this.chip, ` ${phase.title}`);
+      html("span", { class: "more" }, this.chip, " ⓘ");
+      this.sheet.replaceChildren();
+      html("h3", {}, this.sheet, `${n} · ${phase.title}`);
+      html("p", {}, this.sheet, phase.text);
       for (const li of this.phaseList.children) li.classList.toggle("on", Number(li.dataset.i) === pi);
     }
   }

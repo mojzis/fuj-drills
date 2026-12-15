@@ -29,4 +29,4 @@ drill: lajna-nabeh
 3. Po chycení: kdo chytil, je nový rozehrávač, předchozí rozehrávač jde na dump a obránci se otočí.
 4. Varianta B jako hra pro markera: vydrží neskočit na náznak?
 
-Ovládání: mezerník = přehrát/pauza, šipky = fáze. Rychlost 1× je skutečné tempo hry.
+Ovládání: mezerník = přehrát/pauza, šipky = fáze, F nebo ⛶ = celá obrazovka (na mobilu: popis fáze se ukáže po ťuknutí na název nahoře, ťuknutí na hřiště schová ovládání). Rychlost 1× je skutečné tempo hry.
