@@ -9,7 +9,7 @@ comments English.
 - Never hand-draw a disc path: pick a throw `type` from `THROWS` in
   `static/js/engine.js`; the curve is simulated from it. New throw types go there, with
   a test of their curve direction in `tests/engine.test.mjs`.
-- `node --test tests/` must pass: it runs `validate()` on every drill (run speed,
+- `node --test "tests/*.test.mjs"` must pass: it runs `validate()` on every drill (run speed,
   throw speed, catcher at the catch point, phases contiguous). Fix the data, don't
   loosen `LIMITS`, unless the coach says the numbers are wrong.
 - Look at the result in a browser (`uv run deedum serve`); `window.drills[0].seek(t)`

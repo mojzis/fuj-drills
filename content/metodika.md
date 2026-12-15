@@ -44,7 +44,7 @@ Animace nemá být pěkný film. Má hráčům ukázat **rozhodnutí a načasov�
 1. **Slovy (trenér).** Cíl drillu, úroveň (Level-0, 1, …), rozestavení, fáze jako odrážky. Klidně přímo v Tactics booku.
 2. **Náčrt s metry.** Na papír nebo tabuli: kde kdo stojí (x přes hřiště 0–37, y podél hřiště, útok k vyššímu y), kudy kdo běží, kam se hází.
 3. **Data.** Přepsat do `static/drills/<nazev>.json`. Nejrychlejší je dát Claudovi text z bodu 1 a tuhle stránku: „Udělej drill podle metodiky v repu fuj-drills, text: …“.
-4. **Kontrola.** `node --test tests/` spustí validátor. Ten hlásí nadlidské rychlosti, hody, které nemůžou letět tak rychle nebo pomalu, chytače, který není u disku, a díry mezi fázemi.
+4. **Kontrola.** `node --test "tests/*.test.mjs"` spustí validátor. Ten hlásí nadlidské rychlosti, hody, které nemůžou letět tak rychle nebo pomalu, chytače, který není u disku, a díry mezi fázemi.
 5. **Podívat se.** `uv run deedum serve`, pustit při 0,25× i 1×. Otázky: Pochopí junior fázi za 5 sekund? Je jasné, kam se dívat? Odpovídá to tomu, co chceme na tréninku?
 6. **Projít s trenérem**, doladit časy a texty.
 7. **Stránka.** `content/drilly/<nazev>.md` s `template: drill.html` a `drill: <nazev>`, odkaz na titulní stránce. Po pushi do `main` se web sám nasadí.

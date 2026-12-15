@@ -8,7 +8,7 @@ Site: https://mojzis.github.io/fuj-drills/ (Czech).
 
 - `static/js/engine.js` — pure drill engine: player tracks (accelerate/brake), throw
   flight paths (backhand, forehand, around, inside-out, hammer, scoober, huck),
-  disc state, validator. No DOM; tested with `node --test tests/`.
+  disc state, validator. No DOM; tested with `node --test "tests/*.test.mjs"`.
 - `static/js/player.js` — SVG player, no dependencies.
 - `static/drills/*.json` — drill data in metres and seconds.
 - `content/` — pages, built with [deedum](https://github.com/mojzis/deedum).
@@ -16,7 +16,7 @@ Site: https://mojzis.github.io/fuj-drills/ (Czech).
   add a drill, the data format.
 
 ```sh
-node --test tests/              # engine tests + validates every drill
+node --test "tests/*.test.mjs"              # engine tests + validates every drill
 uv run deedum serve             # local preview with live rebuild
 uv run deedum build --check     # what CI runs before deploying to Pages
 node scripts/make-throws.mjs    # regenerate the throw gallery data
