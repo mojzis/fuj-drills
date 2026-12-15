@@ -217,7 +217,6 @@ class DrillPlayer {
     el("circle", { r: 0.36, fill: "url(#g-disc)", class: "disc-body" }, this.disc);
     el("circle", { r: 0.24, class: "disc-ring" }, this.disc);
     this.discSpin = el("line", { x1: -0.22, y1: 0, x2: 0.22, y2: 0, class: "disc-spin" }, this.disc);
-    this.stall = el("text", { class: "stall" }, this.noteLayer);
   }
 
   buildPhases() {
@@ -388,8 +387,7 @@ class DrillPlayer {
 
     this.renderPaths(phase, focus, t);
     this.renderDisc(disc, t);
-    this.renderNotes(phase, t);
-    this.renderStall(disc, t);
+    this.renderNotes(phase, t, disc);
     this.renderUi(pi, phase);
   }
 
@@ -459,32 +457,76 @@ class DrillPlayer {
     } else this.discTrail.setAttribute("d", "");
   }
 
-  renderNotes(phase, t) {
+  // Labels: phase notes and the stall count. Each tries a few spots around its
+  // player and takes the first one that covers no other label and no dot; a label
+  // pushed away from its player gets a thin leader line.
+  renderNotes(phase, t, disc) {
     const L = this.noteLayer;
-    for (const n of [...L.querySelectorAll(".note")]) n.remove();
+    L.replaceChildren();
     const fade = this.playing ? Math.min(1, (t - phase.start) / 0.4) : 1;
-    for (const n of phase.notes ?? []) {
-      const p = this.c.pos(n.actor, t);
-      const g = el("g", { class: "note", opacity: Math.max(0, fade) }, L);
-      // attack notes above the dot, defence notes below, so pairs do not collide
-      const below = this.drill.actors[n.actor]?.team === "d";
-      const x = this.X(p.x);
-      const y = this.Y(p.y) + (below ? 2.1 : -1.5);
-      const txt = el("text", { x, y }, g);
-      txt.textContent = n.text;
-      const w = n.text.length * 0.42 + 0.8;
-      const bg = el("rect", { x: x - w / 2, y: y - 0.8, width: w, height: 1.15, rx: 0.55 }, g);
-      g.insertBefore(bg, txt);
+    const labels = (phase.notes ?? []).map((n) => ({ actor: n.actor, text: n.text, cls: "note" }));
+    const stall = this.stallLabel(disc, t);
+    if (stall) labels.push(stall);
+    if (!labels.length) return;
+    const dots = Object.keys(this.actors).map((id) => {
+      const p = this.c.pos(id, t);
+      return { x: this.X(p.x), y: this.Y(p.y) };
+    });
+    const W = this.view.x1 - this.view.x0;
+    const H = this.view.y1 - this.view.y0;
+    const placed = [];
+    const overlap = (a, b) =>
+      Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+    for (const lb of labels) {
+      const p = this.c.pos(lb.actor, t);
+      const ax = this.X(p.x);
+      const ay = this.Y(p.y);
+      const small = lb.cls === "stall-note";
+      const g = el("g", { class: lb.cls, opacity: small ? 1 : Math.max(0, fade) }, L);
+      const bg = el("rect", { rx: small ? 0.4 : 0.55 }, g);
+      const txt = el("text", {}, g);
+      txt.textContent = lb.text;
+      const w = (txt.getComputedTextLength?.() || lb.text.length * 0.4) + (small ? 0.6 : 0.9);
+      const h = small ? 0.9 : 1.15;
+      const side = w / 2 + 1.0;
+      const spots = [
+        [0, -1.7], [0, 1.9], [side, 0], [-side, 0],
+        [side - 0.6, -1.6], [-side + 0.6, -1.6], [side - 0.6, 1.8], [-side + 0.6, 1.8],
+        [0, -3.1], [0, 3.3], [side + 1.2, -2.4], [-side - 1.2, -2.4],
+      ];
+      let best = null;
+      for (const [dx, dy] of spots) {
+        const cx = Math.min(W - w / 2, Math.max(w / 2, ax + dx));
+        const cy = Math.min(H - h / 2, Math.max(h / 2, ay + dy));
+        const box = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 };
+        let cost = 0;
+        for (const b of placed) cost += overlap(box, b) * 10;
+        for (const d of dots) cost += overlap(box, { x0: d.x - 0.75, x1: d.x + 0.75, y0: d.y - 0.75, y1: d.y + 0.75 }) * 4;
+        cost += Math.hypot(dx, dy) * 0.02; // prefer the closer spot when both are free
+        if (!best || cost < best.cost) best = { cost, box, cx, cy };
+        if (cost < 0.1) break;
+      }
+      placed.push(best.box);
+      bg.setAttribute("x", best.box.x0);
+      bg.setAttribute("y", best.box.y0);
+      bg.setAttribute("width", w);
+      bg.setAttribute("height", h);
+      txt.setAttribute("x", best.cx);
+      txt.setAttribute("y", best.cy + h * 0.27);
+      const dist = Math.hypot(best.cx - ax, best.cy - ay);
+      if (dist > 2.2) {
+        // leader from the edge of the dot towards the label
+        const k = 0.7 / dist;
+        const lead = el("line", { x1: ax + (best.cx - ax) * k, y1: ay + (best.cy - ay) * k, x2: best.cx, y2: best.cy, class: "leader" }, g);
+        g.insertBefore(lead, bg);
+      }
     }
   }
 
   // Stall count, as the marker would call it: from the moment a defender stands
   // within 3 m of the disc holder.
-  renderStall(disc, t) {
-    if (!disc || disc.air) {
-      this.stall.textContent = "";
-      return;
-    }
+  stallLabel(disc, t) {
+    if (!disc || disc.air) return null;
     const c = this.c;
     const near = (s) =>
       Object.entries(this.drill.actors).some(([id, a]) => {
@@ -493,18 +535,11 @@ class DrillPlayer {
         const h = c.pos(disc.holder, s);
         return Math.hypot(p.x - h.x, p.y - h.y) < 3;
       });
-    const held = discAt(c, t);
+    if (!near(t)) return null;
     let s = t;
-    while (s > 0 && near(s) && discAt(c, s - 0.1)?.holder === held.holder && !discAt(c, s - 0.1)?.air) s -= 0.1;
-    if (!near(t)) {
-      this.stall.textContent = "";
-      return;
-    }
+    while (s > 0 && near(s) && discAt(c, s - 0.1)?.holder === disc.holder && !discAt(c, s - 0.1)?.air) s -= 0.1;
     const count = Math.min(10, Math.floor(t - s) + 1);
-    const hp = c.pos(disc.holder, t);
-    this.stall.setAttribute("x", this.X(hp.x) - 1.4);
-    this.stall.setAttribute("y", this.Y(hp.y) + 1.9);
-    this.stall.textContent = `stall ${count}`;
+    return { actor: disc.holder, text: `stall ${count}`, cls: "stall-note" };
   }
 
   renderUi(pi, phase) {
