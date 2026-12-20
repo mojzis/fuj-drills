@@ -121,7 +121,7 @@ export const THROWS = {
     name: "Forehand inside-out (IO)", fade: +1, turn: 0.95, late: 0.35, width: 1.0, side: +1, peak: 0.25,
   },
   hammer: {
-    name: "Hammer (overhead)", fade: -1, turn: 0.9, late: 0.6, width: 0.3, side: +1, peak: 4.5, flip: true,
+    name: "Hammer (overhead)", fade: +1, turn: 0.45, late: 0.6, width: 0.3, side: +1, peak: 4.5, flip: true,
   },
   scoober: {
     name: "Scoober", fade: +1, turn: 0.7, late: 0.5, width: 0.2, side: -1, peak: 1.2, flip: true,
