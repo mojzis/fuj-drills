@@ -24,6 +24,21 @@ test("a track passes through its waypoints and rests at a stop", () => {
   assert.ok(trackAt(tr, 0.5).x > 0 && trackAt(tr, 0.5).x < 3);
 });
 
+test("a player who stands and then runs off doesn't drift while standing", () => {
+  // thrower stands 6.4 s, then runs right: he must not creep left first
+  const tr = compileTrack([[0, 16, 40], [6.4, 16, 40], [9.6, 28.8, 40.6]]);
+  for (let t = 0; t <= 6.4; t += 0.1) assert.ok(Math.abs(trackAt(tr, t).x - 16) < 1e-9, `t=${t}`);
+  assert.ok(trackAt(tr, 8).x > 16);
+});
+
+test("the marker stays on the closed (left) side of the thrower until the throw", () => {
+  const file = JSON.parse(readFileSync(new URL("lajna-nabeh.json", drillDir), "utf8"));
+  const d = variantDrill(file, 0);
+  const H = compileTrack(d.tracks.H);
+  const M = compileTrack(d.tracks.M);
+  for (let t = 0; t <= 6; t += 0.1) assert.ok(trackAt(M, t).x < trackAt(H, t).x, `t=${t}`);
+});
+
 // Signed lateral offset of the path's middle from the chord: > 0 means the path
 // bulges to the right of the release -> catch line.
 function bulge(samples) {

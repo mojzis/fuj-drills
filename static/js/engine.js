@@ -20,9 +20,16 @@ export const LIMITS = {
 // A track is a list of waypoints [t, x, y] or [t, x, y, "stop"]. "stop" pins the
 // velocity to zero there: the player plants a foot (a cut, a change of direction).
 // Between waypoints the position is a cubic Hermite curve in time, so players
-// accelerate and brake instead of sliding at constant speed.
+// accelerate and brake instead of sliding at constant speed. Two waypoints at the
+// same spot mean the player stands there: the velocity is zero at both ends, so the
+// curve can't drift (without this, a player who stands and then runs off would
+// first creep the opposite way, e.g. a thrower sliding past his marker).
 function waypoint(w) {
   return { t: w[0], x: w[1], y: w[2], stop: w[3] === "stop" };
+}
+
+function samePlace(p, q) {
+  return Math.hypot(p.x - q.x, p.y - q.y) < 1e-6;
 }
 
 function velocities(pts) {
@@ -30,6 +37,7 @@ function velocities(pts) {
     if (p.stop || i === 0 || i === pts.length - 1) return { x: 0, y: 0 };
     const a = pts[i - 1];
     const b = pts[i + 1];
+    if (samePlace(p, a) || samePlace(p, b)) return { x: 0, y: 0 };
     const dt = b.t - a.t;
     return { x: (b.x - a.x) / dt, y: (b.y - a.y) / dt };
   });
