@@ -44,12 +44,21 @@ test("right-handed forehand bulges left; a left-hander mirrors it", () => {
   assert.ok(bulge(throwPath("forehand", { x: 0, y: 0 }, { x: 0, y: 20 }, "L")) > 0);
 });
 
-test("around curves much more than a flat throw, inside-out the other way", () => {
+// Coach (Dec 2026): an around curves against the fade, an inside-out with it.
+test("around curves against the fade, inside-out with it, both more than a flat throw", () => {
   const flat = bulge(throwPath("backhand", { x: 0, y: 0 }, { x: 0, y: 20 }));
   const around = bulge(throwPath("backhand-around", { x: 0, y: 0 }, { x: 0, y: 20 }));
   const io = bulge(throwPath("backhand-io", { x: 0, y: 0 }, { x: 0, y: 20 }));
-  assert.ok(around > 2 * flat);
-  assert.ok(io < 0);
+  assert.ok(around < -2 * flat);
+  assert.ok(io > 2 * flat);
+});
+
+test("a backhand around flies out away from the marker, not through it", () => {
+  const thrower = { x: 18.5, y: 36 };
+  const marker = { x: 18.5, y: 37.1 };
+  const to = { x: 9, y: 49 };
+  const s = throwPath("backhand-around", releasePoint("backhand-around", thrower, to), to);
+  assert.ok(Math.min(...s.map((p) => Math.hypot(p.x - marker.x, p.y - marker.y))) > 1.5);
 });
 
 test("throw path starts at release and ends at the catch point", () => {

@@ -168,7 +168,7 @@
   },
   {
    "id": "backhand-around",
-   "title": "Backhand around (OI, hyzer)",
+   "title": "Backhand around (OI)",
    "tracks": {
     "H": [
      [
@@ -231,15 +231,15 @@
     {
      "start": 0,
      "end": 3.93,
-     "title": "Backhand around (OI, hyzer)",
-     "text": "Around: vykročit daleko do strany, pustit disk mimo dosah markera; s hyzerem letí ven a stáčí se zpátky.",
+     "title": "Backhand around (OI)",
+     "text": "Around: vykročit daleko do strany, pustit disk mimo dosah markera; letí ven doleva a stáčí se zpátky doprava k chytači.",
      "focus": []
     }
    ]
   },
   {
    "id": "forehand-around",
-   "title": "Forehand around (OI, hyzer)",
+   "title": "Forehand around (OI)",
    "tracks": {
     "H": [
      [
@@ -302,15 +302,15 @@
     {
      "start": 0,
      "end": 3.93,
-     "title": "Forehand around (OI, hyzer)",
-     "text": "Forehand around: totéž na forehandové straně – start ven, oblouk zpátky.",
+     "title": "Forehand around (OI)",
+     "text": "Forehand around: totéž na forehandové straně – letí ven doprava a stáčí se zpátky doleva.",
      "focus": []
     }
    ]
   },
   {
    "id": "backhand-io",
-   "title": "Backhand inside-out (IO, anhyzer)",
+   "title": "Backhand inside-out (IO)",
    "tracks": {
     "H": [
      [
@@ -373,15 +373,15 @@
     {
      "start": 0,
      "end": 4.09,
-     "title": "Backhand inside-out (IO, anhyzer)",
-     "text": "Inside-out: pustit těsně u markera s anhyzerem; disk začne dovnitř a stáčí se ven.",
+     "title": "Backhand inside-out (IO)",
+     "text": "Inside-out: pustit těsně u markera; disk začne dovnitř přes markera a stáčí se ven doleva.",
      "focus": []
     }
    ]
   },
   {
    "id": "forehand-io",
-   "title": "Forehand inside-out (IO, anhyzer)",
+   "title": "Forehand inside-out (IO)",
    "tracks": {
     "H": [
      [
@@ -444,8 +444,8 @@
     {
      "start": 0,
      "end": 4.11,
-     "title": "Forehand inside-out (IO, anhyzer)",
-     "text": "Forehand inside-out: začne dovnitř přes markera a stáčí se ven doleva.",
+     "title": "Forehand inside-out (IO)",
+     "text": "Forehand inside-out: začne dovnitř přes markera a stáčí se ven doprava.",
      "focus": []
     }
    ]

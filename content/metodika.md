@@ -27,7 +27,7 @@ Animace nemá být pěkný film. Má hráčům ukázat **rozhodnutí a načasov�
 | odstup lajny | 10 m venku, 7 m v hale |
 | dump | 3–5 m za diskem, 45° v otevřené |
 
-**6. Disk letí podle fyziky, ne od oka.** Tvar letu počítá program podle typu hodu (viz [Hody](../hody/)). Autor zadá jen typ, cíl a dobu letu. Pravák: backhand se na konci stáčí doleva, forehand doprava. Around = vypuštěný široko s hyzerem, stáčí se zpátky. Inside-out = vypuštěný u markera s anhyzerem, stáčí se ven. Hammer letí vysoko a vzhůru nohama. Levák zrcadlově (`"hand": "L"` u hráče). Výšku ukazuje stín.
+**6. Disk letí podle fyziky, ne od oka.** Tvar letu počítá program podle typu hodu (viz [Hody](../hody/)). Autor zadá jen typ, cíl a dobu letu. Pravák: backhand se na konci stáčí doleva, forehand doprava. Around = vypuštěný široko, letí ven a stáčí se zpátky. Inside-out = vypuštěný u markera, začne dovnitř a stáčí se ven. Hammer letí vysoko a vzhůru nohama. Levák zrcadlově (`"hand": "L"` u hráče). Výšku ukazuje stín.
 
 **7. Hod míří před hráče.** Cíl hodu je místo, kam nabíhač doběhne, ne místo, kde je při odhodu. Validátor zkontroluje, že chytač je v čase chycení u disku.
 
@@ -85,4 +85,4 @@ Animace nemá být pěkný film. Má hráčům ukázat **rozhodnutí a načasov�
 
 ## Otevřené otázky
 
-Terminologie hodů (around, inside-out) a výchozí odstupy a časy čekají na potvrzení od trenéra. Seznam otázek je v souboru `TODO.md` v repu.
+Výchozí odstupy a časy čekají na potvrzení od trenéra. Seznam otázek je v souboru `TODO.md` v repu.

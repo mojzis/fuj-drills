@@ -79,12 +79,12 @@ export function trackAt(track, t) {
 // - A right-hander's backhand spins clockwise (seen from above) and fades LEFT at
 //   the end of its flight; a right-hander's forehand spins the other way and fades
 //   RIGHT. A left-hander mirrors both.
-// - Hyzer (disc banked towards the fade side) curves towards the fade side for the
-//   whole flight. Anhyzer (banked the other way) curves against the fade, then
-//   flattens out as the disc slows down.
-// - In ultimate, an "around" (outside-in, OI) break is thrown on a hyzer: it is
-//   released wide of the marker and bends back. An "inside-out" (IO) break is thrown
-//   on an anhyzer: it is released close to the marker and bends away.
+// - A disc released tilted keeps curving for the whole flight: either towards the
+//   fade side, or against it (then it flattens out as it slows down).
+// - In ultimate, an "around" (outside-in, OI) break is released wide of the marker,
+//   flies out away from it and curves back against the fade to the receiver. An
+//   "inside-out" (IO) break is released close to the marker, starts inside and
+//   curves out towards the fade side. (Confirmed by the coach, Dec 2026.)
 //
 // fade:   +1 fades right, -1 fades left (for a right-handed thrower)
 // turn:   total curve over the flight, radians, positive = towards the fade side
@@ -97,16 +97,16 @@ export const THROWS = {
   backhand: { name: "Backhand", fade: -1, turn: 0.22, late: 0.9, width: 0.7, side: -1, peak: 0.6 },
   forehand: { name: "Forehand", fade: +1, turn: 0.22, late: 0.9, width: 0.7, side: +1, peak: 0.5 },
   "backhand-around": {
-    name: "Backhand around (OI, hyzer)", fade: -1, turn: 0.95, late: 0.35, width: 1.4, side: -1, peak: 0.3,
+    name: "Backhand around (OI)", fade: -1, turn: -0.9, late: 0.1, width: 1.4, side: -1, peak: 0.8,
   },
   "forehand-around": {
-    name: "Forehand around (OI, hyzer)", fade: +1, turn: 0.95, late: 0.35, width: 1.4, side: +1, peak: 0.25,
+    name: "Forehand around (OI)", fade: +1, turn: -0.9, late: 0.1, width: 1.4, side: +1, peak: 0.7,
   },
   "backhand-io": {
-    name: "Backhand inside-out (IO, anhyzer)", fade: -1, turn: -0.8, late: 0.1, width: 0.5, side: -1, peak: 0.8,
+    name: "Backhand inside-out (IO)", fade: -1, turn: 0.95, late: 0.35, width: 1.0, side: -1, peak: 0.3,
   },
   "forehand-io": {
-    name: "Forehand inside-out (IO, anhyzer)", fade: +1, turn: -0.8, late: 0.1, width: 0.5, side: +1, peak: 0.7,
+    name: "Forehand inside-out (IO)", fade: +1, turn: 0.95, late: 0.35, width: 1.0, side: +1, peak: 0.25,
   },
   hammer: {
     name: "Hammer (overhead)", fade: -1, turn: 0.9, late: 0.6, width: 0.3, side: +1, peak: 4.5, flip: true,
@@ -139,7 +139,7 @@ export function throwPath(type, from, to, hand = "R") {
     const speed = 1 - 0.45 * u; // the disc slows down
     // even part integrates to `even`, late part 3u^2 integrates to `late`
     const rate = spec.turn * (even + spec.late * 3 * u * u);
-    // anhyzer: flattens towards the end, and the natural fade pulls back a little
+    // curving against the fade: flattens towards the end, the natural fade pulls back a little
     const fadeBack = spec.turn < 0 ? 0.25 * 3 * u * u : 0;
     theta += fadeDir * (rate + fadeBack) / SIM_STEPS;
     x += -Math.sin(theta) * speed / SIM_STEPS;

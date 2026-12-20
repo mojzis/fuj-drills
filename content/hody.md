@@ -8,5 +8,5 @@ Všechny hody jsou pro **praváka**, pohled shora, útok míří nahoru. Levák 
 
 Proč disk zatáčí: backhand praváka se točí po směru hodinových ručiček a na konci letu, když zpomalí, se stáčí **doleva**. Forehand se točí opačně a stáčí se **doprava**. Když se disk pustí nakloněný, zatáčí celý let:
 
-- **Around** (outside-in, s hyzerem): disk pustíš daleko do strany, mimo dosah markera. Letí ven a stáčí se zpátky.
-- **Inside-out** (s anhyzerem): disk pustíš těsně u markera. Začne dovnitř a stáčí se ven.
+- **Around** (outside-in): disk pustíš daleko do strany, mimo dosah markera. Letí ven a stáčí se zpátky, proti směru, kam se hod normálně stáčí.
+- **Inside-out**: disk pustíš těsně u markera. Začne dovnitř přes markera a stáčí se ven, stejným směrem jako normální hod, jen víc a po celý let.

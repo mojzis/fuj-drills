@@ -5,10 +5,13 @@ the question.
 
 ## Questions for Jonáš
 
-- [ ] **Around and inside-out.** The site treats around as outside-in thrown with a
+- [x] **Around and inside-out.** The site treats around as outside-in thrown with a
       hyzer, and inside-out as thrown with an anhyzer (the usual English convention).
       fyft.cz seems to describe the tilt the other way round. Do the curves on the
       Hody page look like they do on the pitch?
+      *Answer (Jonáš, 20. 12. 2026): it's the other way round – inside-out curves with
+      the fade, around against it. The words hyzer/anhyzer aren't used in ultimate,
+      so the site doesn't use them. Fixed in `THROWS`.*
 - [ ] **Distances for juniors.** Stack 10 m from the disc outdoors (7 m indoors), dump
       3–5 m behind the disc at 45° on the open side. Right?
 - [ ] **Timing.** Defenders react 0.2–0.4 s after the attacker; juniors sprint at
