@@ -465,9 +465,11 @@ class DrillPlayer {
         const d = Math.hypot(hp.x - p.x, hp.y - p.y);
         if (d < 2.4) {
           const ang = Math.atan2(-(hp.y - p.y), hp.x - p.x);
-          const wig = Math.sin(t * 9) * 0.5;
+          // arms straight out to the sides (perpendicular to the thrower), both
+          // swaying a little together, not reaching forward around the thrower
+          const wig = Math.sin(t * 9) * 0.17;
           const arm = (side) => {
-            const aa = ang + side * (1.1 + wig * side);
+            const aa = ang + side * (Math.PI / 2) + wig;
             return `M0 0L${(Math.cos(aa) * 1.25).toFixed(2)} ${(Math.sin(aa) * 1.25).toFixed(2)}`;
           };
           arms = `${arm(1)}${arm(-1)}`;
