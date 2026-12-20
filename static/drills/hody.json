@@ -90,7 +90,7 @@
      "start": 0,
      "end": 3.87,
      "title": "Backhand",
-     "text": "Plochý backhand praváka letí rovně a na konci letu se stáčí doleva (fade).",
+     "text": "Backhand letí rovně. Pravák ho pouští vlevo od markera – proto pivotuje doleva.",
      "focus": []
     }
    ]
@@ -161,7 +161,7 @@
      "start": 0,
      "end": 3.87,
      "title": "Forehand",
-     "text": "Plochý forehand praváka se na konci letu stáčí doprava.",
+     "text": "Forehand letí rovně. Pravák ho pouští vpravo od markera – proto pivotuje doprava.",
      "focus": []
     }
    ]

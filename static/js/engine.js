@@ -76,26 +76,30 @@ export function trackAt(track, t) {
 
 // How a throw flies, seen from above. Curves come from physics, not from taste:
 //
-// - A right-hander's backhand spins clockwise (seen from above) and fades LEFT at
-//   the end of its flight; a right-hander's forehand spins the other way and fades
-//   RIGHT. A left-hander mirrors both.
-// - A disc released tilted keeps curving for the whole flight: either towards the
-//   fade side, or against it (then it flattens out as it slows down).
+// - A plain backhand or forehand flies straight: in ultimate the plain name means a
+//   flat throw that doesn't bend, not even at the end (coach, Dec 2026). The two
+//   differ in where the disc is released: a right-hander throws a backhand on the
+//   left of the marker and a forehand on the right; that's what the pivot is for.
+//   A left-hander mirrors both.
+// - Curving throws are their own types. A right-hander's backhand spins clockwise
+//   (seen from above), so a tilted backhand bends LEFT or, tilted the other way,
+//   RIGHT and flattens out as it slows down; a forehand mirrors that.
 // - In ultimate, an "around" (outside-in, OI) break is released wide of the marker,
 //   flies out away from it and curves back against the fade to the receiver. An
 //   "inside-out" (IO) break is released close to the marker, starts inside and
 //   curves out towards the fade side. (Confirmed by the coach, Dec 2026.)
 //
-// fade:   +1 fades right, -1 fades left (for a right-handed thrower)
-// turn:   total curve over the flight, radians, positive = towards the fade side
+// fade:   the side this hand's spin bends a disc to: +1 right, -1 left (right-hander)
+// turn:   total curve over the flight, radians, positive = towards the fade side,
+//         0 = straight
 // late:   0..1, how much of the curve happens at the end (1 = all of it late)
 // width:  metres the release point sits beside the thrower (pivot + arm)
 // side:   +1 release on the thrower's right, -1 on the left (right-hander)
 // peak:   metres the disc rises above a straight release-to-catch line
 // flip:   true when the disc flies upside down (part of) the flight
 export const THROWS = {
-  backhand: { name: "Backhand", fade: -1, turn: 0.22, late: 0.9, width: 0.7, side: -1, peak: 0.6 },
-  forehand: { name: "Forehand", fade: +1, turn: 0.22, late: 0.9, width: 0.7, side: +1, peak: 0.5 },
+  backhand: { name: "Backhand", fade: -1, turn: 0, late: 0, width: 0.7, side: -1, peak: 0.6 },
+  forehand: { name: "Forehand", fade: +1, turn: 0, late: 0, width: 0.7, side: +1, peak: 0.5 },
   "backhand-around": {
     name: "Backhand around (OI)", fade: -1, turn: -0.9, late: 0.1, width: 1.4, side: -1, peak: 0.8,
   },
@@ -114,7 +118,7 @@ export const THROWS = {
   scoober: {
     name: "Scoober", fade: +1, turn: 0.7, late: 0.5, width: 0.2, side: -1, peak: 1.2, flip: true,
   },
-  huck: { name: "Dlouhá (huck, backhand)", fade: -1, turn: 0.3, late: 0.95, width: 0.8, side: -1, peak: 5 },
+  huck: { name: "Dlouhá (huck, backhand)", fade: -1, turn: 0, late: 0, width: 0.8, side: -1, peak: 5 },
 };
 
 const SIM_STEPS = 120;

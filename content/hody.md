@@ -6,7 +6,9 @@ template: throws.html
 
 Všechny hody jsou pro **praváka**, pohled shora, útok míří nahoru. Levák má všechno zrcadlově. **Stín** pod diskem ukazuje výšku: čím dál je disk od stínu, tím výš letí. **Šedý** disk letí vzhůru nohama. Žlutá čárkovaná čára je celá dráha letu.
 
-Proč disk zatáčí: backhand praváka se točí po směru hodinových ručiček a na konci letu, když zpomalí, se stáčí **doleva**. Forehand se točí opačně a stáčí se **doprava**. Když se disk pustí nakloněný, zatáčí celý let:
+**Backhand** a **forehand** letí rovně. Liší se tím, na které straně markera disk pustíš: pravák hází backhand **zleva** kolem markera a forehand **zprava**. Proto se pivotuje – výkrokem se dostaneš na stranu, kde tě marker nebrání.
 
-- **Around** (outside-in): disk pustíš daleko do strany, mimo dosah markera. Letí ven a stáčí se zpátky, proti směru, kam se hod normálně stáčí.
-- **Inside-out**: disk pustíš těsně u markera. Začne dovnitř přes markera a stáčí se ven, stejným směrem jako normální hod, jen víc a po celý let.
+Zatáčí jen hody, které zatáčet mají:
+
+- **Around** (outside-in): disk pustíš daleko do strany, mimo dosah markera. Letí ven a stáčí se zpátky k chytači.
+- **Inside-out**: disk pustíš těsně u markera. Začne dovnitř přes markera a stáčí se ven.

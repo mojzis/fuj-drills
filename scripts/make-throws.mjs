@@ -6,8 +6,8 @@ import { THROWS } from "../static/js/engine.js";
 const H = [18.5, 36];
 // target and average flight speed (m/s) per throw, right-handed thrower facing +y
 const SCENES = {
-  backhand: { to: [14, 53], speed: 12, text: "Plochý backhand praváka letí rovně a na konci letu se stáčí doleva (fade)." },
-  forehand: { to: [23, 53], speed: 12, text: "Plochý forehand praváka se na konci letu stáčí doprava." },
+  backhand: { to: [14, 53], speed: 12, text: "Backhand letí rovně. Pravák ho pouští vlevo od markera – proto pivotuje doleva." },
+  forehand: { to: [23, 53], speed: 12, text: "Forehand letí rovně. Pravák ho pouští vpravo od markera – proto pivotuje doprava." },
   "backhand-around": { to: [9, 49], speed: 10.5, text: "Around: vykročit daleko do strany, pustit disk mimo dosah markera; letí ven doleva a stáčí se zpátky doprava k chytači." },
   "forehand-around": { to: [28, 49], speed: 10.5, text: "Forehand around: totéž na forehandové straně – letí ven doprava a stáčí se zpátky doleva." },
   "backhand-io": { to: [23, 54], speed: 11, text: "Inside-out: pustit těsně u markera; disk začne dovnitř přes markera a stáčí se ven doleva." },
