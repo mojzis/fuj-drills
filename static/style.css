@@ -120,8 +120,9 @@ html.drill-noscroll, html.drill-noscroll body { overflow: hidden; }
 .shadow { fill: rgba(0, 0, 0, 0.22); }
 .actor { transition: opacity 0.3s; }
 .actor.dim { opacity: 0.5; }
-.actor .body { stroke: rgba(255, 255, 255, 0.9); stroke-width: 0.1; }
-.actor .nose { fill: rgba(255, 255, 255, 0.85); }
+.actor .body { stroke: #fff; stroke-width: 0.1; stroke-linejoin: round; }
+.actor.team-o .body { fill: #f76707; }
+.actor.team-d .body { fill: #364fc7; }
 .actor .label { fill: #fff; font-size: 0.72px; font-weight: 800; text-anchor: middle; pointer-events: none; }
 .actor .focus-ring { fill: none; stroke: #fff; stroke-width: 0.12; opacity: 0; }
 .actor.focused .focus-ring { opacity: 0.85; animation: pulse 1.4s ease-in-out infinite; transform-origin: 0 0; }

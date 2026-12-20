@@ -221,8 +221,6 @@ class DrillPlayer {
     svg.setAttribute("aria-label", this.drill.title);
     const defs = el("defs", {}, svg);
     defs.innerHTML = `
-      <radialGradient id="g-o" cx="35%" cy="30%"><stop offset="0" stop-color="#ffb38a"/><stop offset="1" stop-color="#f76707"/></radialGradient>
-      <radialGradient id="g-d" cx="35%" cy="30%"><stop offset="0" stop-color="#91a7ff"/><stop offset="1" stop-color="#364fc7"/></radialGradient>
       <radialGradient id="g-disc" cx="40%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe066"/></radialGradient>
       <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
         <path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>`;
@@ -264,14 +262,14 @@ class DrillPlayer {
       const shadow = el("ellipse", { rx: 0.62, ry: 0.32, class: "shadow" }, this.shadowLayer);
       const g = el("g", { class: `actor team-${a.team}` }, this.actorLayer);
       el("title", {}, g).textContent = a.name ?? id;
-      const ring = el("circle", { r: 1.05, class: "focus-ring" }, g);
+      const ring = el("circle", { r: 1.2, class: "focus-ring" }, g);
       const arms = el("path", { class: "arms" }, g);
       const body = el("g", {}, g);
-      el("circle", { r: 0.62, class: "body", fill: `url(#g-${a.team})` }, body);
-      const nose = el("path", { d: "M0.5 -0.32 L0.98 0 L0.5 0.32 Z", class: "nose" }, body);
+      // a teardrop: round body, the tip points where the player runs or looks
+      el("path", { d: "M1.05 0L0.34 -0.55A0.62 0.62 0 1 0 0.34 0.55Z", class: "body" }, body);
       const label = el("text", { class: "label", y: 0.25 }, g);
       label.textContent = a.label ?? id;
-      this.actors[id] = { g, body, nose, ring, arms, shadow, heading: 0, team: a.team };
+      this.actors[id] = { g, body, ring, arms, shadow, heading: 0, team: a.team };
     }
     this.discShadow = el("ellipse", { rx: 0.34, ry: 0.18, class: "disc-shadow" }, this.discLayer);
     this.discTrail = el("path", { class: "disc-trail" }, this.discLayer);
