@@ -12,7 +12,7 @@ const SCENES = {
   "forehand-around": { to: [28, 49], speed: 10.5, text: "Forehand around: totéž na forehandové straně – letí ven doprava a stáčí se zpátky doleva." },
   "backhand-io": { to: [23, 54], speed: 11, text: "Inside-out: pustit těsně u markera; disk začne dovnitř přes markera a stáčí se ven doleva." },
   "forehand-io": { to: [13, 54], speed: 11, text: "Forehand inside-out: začne dovnitř přes markera a stáčí se ven doprava." },
-  hammer: { to: [11, 51], speed: 8.5, text: "Hammer: nad hlavou, disk letí vysoko, otočí se vzhůru nohama a padá šikmo doleva – přes markera i lajnu." },
+  hammer: { to: [11, 51], speed: 8.5, text: "Hammer: nad hlavou, disk letí vysoko, otočí se vzhůru nohama a lehce se stáčí doprava – přes markera i lajnu." },
   scoober: { to: [22.5, 43], speed: 7, text: "Scoober: krátký hod vzhůru nohama přes rameno, na krátkou vzdálenost přes markera." },
 };
 

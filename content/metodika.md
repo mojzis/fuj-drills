@@ -27,7 +27,7 @@ Animace nemá být pěkný film. Má hráčům ukázat **rozhodnutí a načasov�
 | odstup lajny | 10 m venku, 7 m v hale |
 | dump | 3–5 m za diskem, 45° v otevřené |
 
-**6. Disk letí podle fyziky, ne od oka.** Tvar letu počítá program podle typu hodu (viz [Hody](../hody/)). Autor zadá jen typ, cíl a dobu letu. Backhand a forehand letí rovně; liší se stranou, kde pravák disk pouští: backhand vlevo od markera, forehand vpravo (proto pivot). Around = vypuštěný široko, letí ven a stáčí se zpátky. Inside-out = vypuštěný u markera, začne dovnitř a stáčí se ven. Hammer letí vysoko a vzhůru nohama. Levák zrcadlově (`"hand": "L"` u hráče). Výšku ukazuje stín.
+**6. Disk letí podle fyziky, ne od oka.** Tvar letu počítá program podle typu hodu (viz [Hody](../hody/)). Autor zadá jen typ, cíl a dobu letu. Backhand a forehand letí rovně; liší se stranou, kde pravák disk pouští: backhand vlevo od markera, forehand vpravo (proto pivot). Around = vypuštěný široko, letí ven a stáčí se zpátky. Inside-out = vypuštěný u markera, začne dovnitř a stáčí se ven. Hammer letí vysoko, vzhůru nohama a lehce se stáčí doprava (jako backhand around). Levák zrcadlově (`"hand": "L"` u hráče). Výšku ukazuje stín.
 
 **7. Hod míří před hráče.** Cíl hodu je místo, kam nabíhač doběhne, ne místo, kde je při odhodu. Validátor zkontroluje, že chytač je v čase chycení u disku.
 

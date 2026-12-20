@@ -74,6 +74,13 @@ test("a backhand around flies out away from the marker, not through it", () => {
   assert.ok(Math.min(...s.map((p) => Math.hypot(p.x - marker.x, p.y - marker.y))) > 1.5);
 });
 
+// Coach (Dec 2026): a right-hander's hammer bends slightly right, like a backhand around.
+test("hammer bends slightly right, less than a backhand around", () => {
+  const b = (type) => bulge(throwPath(type, { x: 0, y: 0 }, { x: 0, y: 20 }));
+  assert.ok(b("hammer") < 0);
+  assert.ok(b("hammer") > b("backhand-around"));
+});
+
 test("throw path starts at release and ends at the catch point", () => {
   const s = throwPath("hammer", { x: 3, y: 4 }, { x: 20, y: 30 });
   assert.ok(Math.hypot(s[0].x - 3, s[0].y - 4) < 1e-9);
