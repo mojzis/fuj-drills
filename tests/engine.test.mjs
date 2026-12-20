@@ -24,6 +24,21 @@ test("a track passes through its waypoints and rests at a stop", () => {
   assert.ok(trackAt(tr, 0.5).x > 0 && trackAt(tr, 0.5).x < 3);
 });
 
+test("a player who stands and then runs off doesn't drift while standing", () => {
+  // thrower stands 6.4 s, then runs right: he must not creep left first
+  const tr = compileTrack([[0, 16, 40], [6.4, 16, 40], [9.6, 28.8, 40.6]]);
+  for (let t = 0; t <= 6.4; t += 0.1) assert.ok(Math.abs(trackAt(tr, t).x - 16) < 1e-9, `t=${t}`);
+  assert.ok(trackAt(tr, 8).x > 16);
+});
+
+test("the marker stays on the closed (left) side of the thrower until the throw", () => {
+  const file = JSON.parse(readFileSync(new URL("lajna-nabeh.json", drillDir), "utf8"));
+  const d = variantDrill(file, 0);
+  const H = compileTrack(d.tracks.H);
+  const M = compileTrack(d.tracks.M);
+  for (let t = 0; t <= 6; t += 0.1) assert.ok(trackAt(M, t).x < trackAt(H, t).x, `t=${t}`);
+});
+
 // Signed lateral offset of the path's middle from the chord: > 0 means the path
 // bulges to the right of the release -> catch line.
 function bulge(samples) {
@@ -34,22 +49,29 @@ function bulge(samples) {
   return -cross / Math.hypot(b.x - a.x, b.y - a.y);
 }
 
-test("right-handed backhand fades left, so the path bulges right", () => {
-  const s = throwPath("backhand", { x: 0, y: 0 }, { x: 0, y: 20 });
-  assert.ok(bulge(s) > 0);
+// Coach (Dec 2026): a plain backhand or forehand flies straight.
+test("plain backhand, forehand and huck fly straight", () => {
+  for (const type of ["backhand", "forehand", "huck"]) {
+    assert.ok(Math.abs(bulge(throwPath(type, { x: 0, y: 0 }, { x: 0, y: 20 }))) < 1e-9, type);
+  }
 });
 
-test("right-handed forehand bulges left; a left-hander mirrors it", () => {
-  assert.ok(bulge(throwPath("forehand", { x: 0, y: 0 }, { x: 0, y: 20 })) < 0);
-  assert.ok(bulge(throwPath("forehand", { x: 0, y: 0 }, { x: 0, y: 20 }, "L")) > 0);
+// Coach (Dec 2026): an around bends back against the spin's side, an inside-out with it.
+test("backhand around bulges left, inside-out right; forehand and left-hander mirror", () => {
+  const b = (type, hand) => bulge(throwPath(type, { x: 0, y: 0 }, { x: 0, y: 20 }, hand));
+  assert.ok(b("backhand-around") < -1);
+  assert.ok(b("backhand-io") > 1);
+  assert.ok(b("forehand-around") > 1);
+  assert.ok(b("forehand-io") < -1);
+  assert.ok(b("backhand-around", "L") > 1);
 });
 
-test("around curves much more than a flat throw, inside-out the other way", () => {
-  const flat = bulge(throwPath("backhand", { x: 0, y: 0 }, { x: 0, y: 20 }));
-  const around = bulge(throwPath("backhand-around", { x: 0, y: 0 }, { x: 0, y: 20 }));
-  const io = bulge(throwPath("backhand-io", { x: 0, y: 0 }, { x: 0, y: 20 }));
-  assert.ok(around > 2 * flat);
-  assert.ok(io < 0);
+test("a backhand around flies out away from the marker, not through it", () => {
+  const thrower = { x: 18.5, y: 36 };
+  const marker = { x: 18.5, y: 37.1 };
+  const to = { x: 9, y: 49 };
+  const s = throwPath("backhand-around", releasePoint("backhand-around", thrower, to), to);
+  assert.ok(Math.min(...s.map((p) => Math.hypot(p.x - marker.x, p.y - marker.y))) > 1.5);
 });
 
 test("throw path starts at release and ends at the catch point", () => {
@@ -60,9 +82,11 @@ test("throw path starts at release and ends at the catch point", () => {
   assert.ok(Math.max(...s.map((p) => p.h)) > 4);
 });
 
-test("backhand releases on a right-hander's left", () => {
-  const r = releasePoint("backhand", { x: 10, y: 10 }, { x: 10, y: 30 });
-  assert.ok(r.x < 10);
+test("backhand releases on a right-hander's left, forehand on the right", () => {
+  const at = (type, hand) => releasePoint(type, { x: 10, y: 10 }, { x: 10, y: 30 }, hand).x;
+  assert.ok(at("backhand") < 10);
+  assert.ok(at("forehand") > 10);
+  assert.ok(at("backhand", "L") > 10);
 });
 
 test("validate catches a superhuman sprint and a missed catch", () => {

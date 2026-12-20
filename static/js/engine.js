@@ -20,9 +20,16 @@ export const LIMITS = {
 // A track is a list of waypoints [t, x, y] or [t, x, y, "stop"]. "stop" pins the
 // velocity to zero there: the player plants a foot (a cut, a change of direction).
 // Between waypoints the position is a cubic Hermite curve in time, so players
-// accelerate and brake instead of sliding at constant speed.
+// accelerate and brake instead of sliding at constant speed. Two waypoints at the
+// same spot mean the player stands there: the velocity is zero at both ends, so the
+// curve can't drift (without this, a player who stands and then runs off would
+// first creep the opposite way, e.g. a thrower sliding past his marker).
 function waypoint(w) {
   return { t: w[0], x: w[1], y: w[2], stop: w[3] === "stop" };
+}
+
+function samePlace(p, q) {
+  return Math.hypot(p.x - q.x, p.y - q.y) < 1e-6;
 }
 
 function velocities(pts) {
@@ -30,6 +37,7 @@ function velocities(pts) {
     if (p.stop || i === 0 || i === pts.length - 1) return { x: 0, y: 0 };
     const a = pts[i - 1];
     const b = pts[i + 1];
+    if (samePlace(p, a) || samePlace(p, b)) return { x: 0, y: 0 };
     const dt = b.t - a.t;
     return { x: (b.x - a.x) / dt, y: (b.y - a.y) / dt };
   });
@@ -76,37 +84,41 @@ export function trackAt(track, t) {
 
 // How a throw flies, seen from above. Curves come from physics, not from taste:
 //
-// - A right-hander's backhand spins clockwise (seen from above) and fades LEFT at
-//   the end of its flight; a right-hander's forehand spins the other way and fades
-//   RIGHT. A left-hander mirrors both.
-// - Hyzer (disc banked towards the fade side) curves towards the fade side for the
-//   whole flight. Anhyzer (banked the other way) curves against the fade, then
-//   flattens out as the disc slows down.
-// - In ultimate, an "around" (outside-in, OI) break is thrown on a hyzer: it is
-//   released wide of the marker and bends back. An "inside-out" (IO) break is thrown
-//   on an anhyzer: it is released close to the marker and bends away.
+// - A plain backhand or forehand flies straight: in ultimate the plain name means a
+//   flat throw that doesn't bend, not even at the end (coach, Dec 2026). The two
+//   differ in where the disc is released: a right-hander throws a backhand on the
+//   left of the marker and a forehand on the right; that's what the pivot is for.
+//   A left-hander mirrors both.
+// - Curving throws are their own types. A right-hander's backhand spins clockwise
+//   (seen from above), so a tilted backhand bends LEFT or, tilted the other way,
+//   RIGHT and flattens out as it slows down; a forehand mirrors that.
+// - In ultimate, an "around" (outside-in, OI) break is released wide of the marker,
+//   flies out away from it and curves back against the fade to the receiver. An
+//   "inside-out" (IO) break is released close to the marker, starts inside and
+//   curves out towards the fade side. (Confirmed by the coach, Dec 2026.)
 //
-// fade:   +1 fades right, -1 fades left (for a right-handed thrower)
-// turn:   total curve over the flight, radians, positive = towards the fade side
+// fade:   the side this hand's spin bends a disc to: +1 right, -1 left (right-hander)
+// turn:   total curve over the flight, radians, positive = towards the fade side,
+//         0 = straight
 // late:   0..1, how much of the curve happens at the end (1 = all of it late)
 // width:  metres the release point sits beside the thrower (pivot + arm)
 // side:   +1 release on the thrower's right, -1 on the left (right-hander)
 // peak:   metres the disc rises above a straight release-to-catch line
 // flip:   true when the disc flies upside down (part of) the flight
 export const THROWS = {
-  backhand: { name: "Backhand", fade: -1, turn: 0.22, late: 0.9, width: 0.7, side: -1, peak: 0.6 },
-  forehand: { name: "Forehand", fade: +1, turn: 0.22, late: 0.9, width: 0.7, side: +1, peak: 0.5 },
+  backhand: { name: "Backhand", fade: -1, turn: 0, late: 0, width: 0.7, side: -1, peak: 0.6 },
+  forehand: { name: "Forehand", fade: +1, turn: 0, late: 0, width: 0.7, side: +1, peak: 0.5 },
   "backhand-around": {
-    name: "Backhand around (OI, hyzer)", fade: -1, turn: 0.95, late: 0.35, width: 1.4, side: -1, peak: 0.3,
+    name: "Backhand around (OI)", fade: -1, turn: -0.9, late: 0.1, width: 1.4, side: -1, peak: 0.8,
   },
   "forehand-around": {
-    name: "Forehand around (OI, hyzer)", fade: +1, turn: 0.95, late: 0.35, width: 1.4, side: +1, peak: 0.25,
+    name: "Forehand around (OI)", fade: +1, turn: -0.9, late: 0.1, width: 1.4, side: +1, peak: 0.7,
   },
   "backhand-io": {
-    name: "Backhand inside-out (IO, anhyzer)", fade: -1, turn: -0.8, late: 0.1, width: 0.5, side: -1, peak: 0.8,
+    name: "Backhand inside-out (IO)", fade: -1, turn: 0.95, late: 0.35, width: 1.0, side: -1, peak: 0.3,
   },
   "forehand-io": {
-    name: "Forehand inside-out (IO, anhyzer)", fade: +1, turn: -0.8, late: 0.1, width: 0.5, side: +1, peak: 0.7,
+    name: "Forehand inside-out (IO)", fade: +1, turn: 0.95, late: 0.35, width: 1.0, side: +1, peak: 0.25,
   },
   hammer: {
     name: "Hammer (overhead)", fade: -1, turn: 0.9, late: 0.6, width: 0.3, side: +1, peak: 4.5, flip: true,
@@ -114,7 +126,7 @@ export const THROWS = {
   scoober: {
     name: "Scoober", fade: +1, turn: 0.7, late: 0.5, width: 0.2, side: -1, peak: 1.2, flip: true,
   },
-  huck: { name: "Dlouhá (huck, backhand)", fade: -1, turn: 0.3, late: 0.95, width: 0.8, side: -1, peak: 5 },
+  huck: { name: "Dlouhá (huck, backhand)", fade: -1, turn: 0, late: 0, width: 0.8, side: -1, peak: 5 },
 };
 
 const SIM_STEPS = 120;
@@ -139,7 +151,7 @@ export function throwPath(type, from, to, hand = "R") {
     const speed = 1 - 0.45 * u; // the disc slows down
     // even part integrates to `even`, late part 3u^2 integrates to `late`
     const rate = spec.turn * (even + spec.late * 3 * u * u);
-    // anhyzer: flattens towards the end, and the natural fade pulls back a little
+    // curving against the fade: flattens towards the end, the natural fade pulls back a little
     const fadeBack = spec.turn < 0 ? 0.25 * 3 * u * u : 0;
     theta += fadeDir * (rate + fadeBack) / SIM_STEPS;
     x += -Math.sin(theta) * speed / SIM_STEPS;
