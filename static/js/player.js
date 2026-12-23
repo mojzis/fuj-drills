@@ -460,7 +460,7 @@ class DrillPlayer {
       a.g.classList.toggle("focused", focus.has(id));
       // marker arms: a defender close to the disc holder waves
       let arms = "";
-      if (disc && !disc.air && a.team === "d") {
+      if (disc && !disc.air && a.team === "d" && this.actors[disc.holder].team === "o") {
         const hp = c.pos(disc.holder, t);
         const d = Math.hypot(hp.x - p.x, hp.y - p.y);
         if (d < 2.4) {
@@ -624,6 +624,7 @@ class DrillPlayer {
   // within 3 m of the disc holder.
   stallLabel(disc, t) {
     if (!disc || disc.air) return null;
+    if (this.drill.actors[disc.holder].team === "d") return null; // just intercepted
     const c = this.c;
     const near = (s) =>
       Object.entries(this.drill.actors).some(([id, a]) => {

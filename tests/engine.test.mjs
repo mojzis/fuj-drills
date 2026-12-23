@@ -39,6 +39,26 @@ test("the marker stays on the closed (left) side of the thrower until the throw"
   for (let t = 0; t <= 6; t += 0.1) assert.ok(trackAt(M, t).x < trackAt(H, t).x, `t=${t}`);
 });
 
+test("field defender: starts goal side and open side, except in the mistake variant", () => {
+  const file = JSON.parse(readFileSync(new URL("obrance-v-poli.json", drillDir), "utf8"));
+  file.variants.forEach((v, i) => {
+    const c = compileDrill(variantDrill(file, i));
+    const cutter = c.pos("C", 0);
+    const defender = c.pos("O", 0);
+    assert.ok(defender.x > cutter.x, `${v.id}: on the open (right) side`);
+    assert.equal(defender.y > cutter.y, v.id !== "chyba", `${v.id}: farther from the disc`);
+  });
+});
+
+test("field defender: shadows the break cut about 2 m behind, then gets the slow throw first", () => {
+  const file = JSON.parse(readFileSync(new URL("obrance-v-poli.json", drillDir), "utf8"));
+  const c = compileDrill(variantDrill(file, file.variants.findIndex((v) => v.id === "stinovani")));
+  const f = c.flights[0];
+  const gap = (t) => Math.hypot(c.pos("C", t).x - c.pos("O", t).x, c.pos("C", t).y - c.pos("O", t).y);
+  assert.ok(gap(f.t0) > 1.5 && gap(f.t0) < 3, `gap ${gap(f.t0)}`);
+  assert.equal(discAt(c, f.t1 + 0.1).holder, "O");
+});
+
 // Signed lateral offset of the path's middle from the chord: > 0 means the path
 // bulges to the right of the release -> catch line.
 function bulge(samples) {
