@@ -18,8 +18,12 @@ the question.
       6–8 m/s. Right?
 - [ ] **The example drill.** Does "Lajna: náběh s náznakem" (variants A and B) teach
       what you want at Level-0? Is anything missing or wrong in the texts?
+- [ ] **The field defender drill.** Is "Obránce v poli" right for Level-0? Three things
+      aren't spelled out in the tactics book: the interception in variant B (a slow
+      around that floats over the cutter), the mistake in variant D (standing in front
+      of the cutter, so the long throw is open), and the practice steps.
 - [ ] **Which drills next?** Candidates from the tactics book: dump and swing (reset
-      at stall 6), defender stance against a cut to the open side, and the force
+      at stall 6), three ways to get free (surprise, speed, fake), and the force
       chosen before the point.
 - [ ] **The tactics book.** Stays private: the site doesn't link it. Ask before
       linking it or copying more of it onto the site.
@@ -29,7 +33,7 @@ the question.
 - [ ] Walk through the site with Jonáš after training and collect his feedback.
 - [ ] Fix the curves and numbers based on his answers (`THROWS` and `LIMITS` in
       `static/js/engine.js`).
-- [ ] The second drill, following `content/metodika.md`.
+- [x] The second drill, following `content/metodika.md`: "Obránce v poli".
 - [ ] Try the site on a phone at the pitch: are the buttons big enough, and can the
       text be read in sunlight?
 

@@ -1,0 +1,509 @@
+{
+  "title": "Obránce v poli",
+  "level": "Level-0",
+  "view": {
+    "x0": 0,
+    "x1": 37,
+    "y0": 36,
+    "y1": 67
+  },
+  "actors": {
+    "H": {
+      "team": "o",
+      "label": "H",
+      "name": "Rozehrávač (handler)"
+    },
+    "C": {
+      "team": "o",
+      "label": "1",
+      "name": "Nabíhač"
+    },
+    "M": {
+      "team": "d",
+      "label": "M",
+      "name": "Marker"
+    },
+    "O": {
+      "team": "d",
+      "label": "1",
+      "name": "Obránce v poli"
+    }
+  },
+  "variants": [
+    {
+      "id": "k-disku",
+      "title": "A: běh k disku",
+      "tracks": {
+        "H": [
+          [0, 16, 40]
+        ],
+        "M": [
+          [0, 15.3, 41.1]
+        ],
+        "C": [
+          [0, 17, 52],
+          [3, 17, 52],
+          [4.9, 23.5, 45.2],
+          [5.7, 25, 43.8, "stop"]
+        ],
+        "O": [
+          [0, 18.5, 53.6],
+          [3.3, 18.5, 53.6],
+          [5.0, 23.4, 47.0],
+          [6.4, 24.4, 45.0, "stop"]
+        ]
+      },
+      "disc": [
+        {
+          "t": 0,
+          "hold": "H"
+        },
+        {
+          "t": 4.0,
+          "throw": {
+            "from": "H",
+            "type": "forehand",
+            "to": [23.5, 45.2],
+            "flight": 0.9,
+            "catch": "C"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "start": 0,
+          "end": 3,
+          "open": "right",
+          "title": "Základní postavení",
+          "text": "Marker zavírá levou stranu, otevřená je vpravo. Obránce stojí o kousek víc v otevřené než útočník a trochu za ním, dál od disku. Vidí útočníka i disk a je připravený na sprint.",
+          "focus": [
+            "O",
+            "C",
+            "M"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "v otevřené a za ním"
+            },
+            {
+              "actor": "M",
+              "text": "zavírá levou stranu"
+            }
+          ]
+        },
+        {
+          "start": 3,
+          "end": 4,
+          "open": "right",
+          "title": "Sprinterský souboj",
+          "text": "Útočník vyrazí k disku do otevřené. Obránce reaguje hned, ale útočník má náskok. Obránce běží za ním a drží se mu za zády.",
+          "focus": [
+            "O",
+            "C"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "za zády, naplno"
+            }
+          ]
+        },
+        {
+          "start": 4,
+          "end": 4.9,
+          "open": "right",
+          "title": "Přihrávka k disku",
+          "text": "Tohle útoku necháváme: přihrávku směrem k disku. Obránce sprintuje dál. Kdyby byl hod pomalý, předběhne útočníka a disk sebere.",
+          "focus": [
+            "O",
+            "C"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "pomalý hod? beru ho"
+            }
+          ]
+        },
+        {
+          "start": 4.9,
+          "end": 7.4,
+          "open": "right",
+          "title": "Z obránce je marker",
+          "text": "Útočník chytil, ale dlouhou nedostal. Obránce doběhne před něj a hned zavírá levou stranu.",
+          "focus": [
+            "O",
+            "C"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "nový marker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stinovani",
+      "title": "B: náběh do zavřené",
+      "tracks": {
+        "H": [
+          [0, 16, 40]
+        ],
+        "M": [
+          [0, 15.3, 41.1]
+        ],
+        "C": [
+          [0, 17, 52],
+          [3, 17, 52],
+          [4.6, 12.0, 48.0],
+          [5.2, 10.8, 46.9, "stop"],
+          [6.4, 8.6, 50.6, "stop"]
+        ],
+        "O": [
+          [0, 18.5, 53.6],
+          [3.3, 18.5, 53.6],
+          [4.8, 12.8, 49.3],
+          [6.2, 7.5, 52.5],
+          [7.0, 5.6, 53.2, "stop"]
+        ]
+      },
+      "disc": [
+        {
+          "t": 0,
+          "hold": "H"
+        },
+        {
+          "t": 4.5,
+          "throw": {
+            "from": "H",
+            "type": "backhand-around",
+            "to": [7.5, 52.5],
+            "flight": 1.7,
+            "catch": "O"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "start": 0,
+          "end": 3,
+          "open": "right",
+          "title": "Základní postavení",
+          "text": "Stejné jako ve variantě A: obránce o kousek v otevřené a trochu za útočníkem. Zavřenou stranu hlídá marker.",
+          "focus": [
+            "O",
+            "C",
+            "M"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "v otevřené a za ním"
+            }
+          ]
+        },
+        {
+          "start": 3,
+          "end": 4.5,
+          "open": "right",
+          "title": "Stínování",
+          "text": "Útočník běží do zavřené. Obránce se ho nesnaží předběhnout, jen ho stínuje asi 2 m za ním. Spoléhá na markera, že hod do zavřené bude těžký.",
+          "focus": [
+            "O",
+            "C"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "stínuje, asi 2 m"
+            }
+          ]
+        },
+        {
+          "start": 4.5,
+          "end": 6.2,
+          "open": "right",
+          "title": "Pomalý hod: teď naplno",
+          "text": "Rozehrávač musí házet kolem markera. Hod je pomalý a přeletí útočníka. Obránce vidí disk ve vzduchu a šanci být u něj první, proto vyrazí naplno.",
+          "focus": [
+            "O",
+            "C"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "naplno na disk"
+            }
+          ]
+        },
+        {
+          "start": 6.2,
+          "end": 8,
+          "title": "Turnover",
+          "text": "Obránce chytá disk a jeho tým útočí. Kdyby hod byl dobrý a šanci neměl, zůstane za útočníkem a po chycení je z něj marker.",
+          "focus": [
+            "O"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "disk je náš"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "naznak",
+      "title": "C: náznak do zavřené",
+      "tracks": {
+        "H": [
+          [0, 16, 40]
+        ],
+        "M": [
+          [0, 15.3, 41.1]
+        ],
+        "C": [
+          [0, 17, 52],
+          [3, 17, 52],
+          [4.0, 14.4, 50.6, "stop"],
+          [6.0, 22.5, 45.6],
+          [6.8, 24.2, 44.2, "stop"]
+        ],
+        "O": [
+          [0, 18.5, 53.6],
+          [3.3, 18.5, 53.6],
+          [4.25, 16.4, 52.2, "stop"],
+          [6.1, 22.8, 46.9],
+          [7.4, 23.6, 45.4, "stop"]
+        ]
+      },
+      "disc": [
+        {
+          "t": 0,
+          "hold": "H"
+        },
+        {
+          "t": 5.1,
+          "throw": {
+            "from": "H",
+            "type": "forehand",
+            "to": [22.5, 45.6],
+            "flight": 0.9,
+            "catch": "C"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "start": 0,
+          "end": 3,
+          "open": "right",
+          "title": "Základní postavení",
+          "text": "Obránce stojí o kousek v otevřené a trochu za útočníkem. Čeká, že první pohyb může být jen náznak.",
+          "focus": [
+            "O",
+            "C"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "v otevřené a za ním"
+            }
+          ]
+        },
+        {
+          "start": 3,
+          "end": 4.1,
+          "open": "right",
+          "title": "Náznak do zavřené",
+          "text": "Útočník naznačí náběh do zavřené. Obránce ho stínuje, ale nepřebíhá: pořád je blíž k otevřené než útočník.",
+          "focus": [
+            "O",
+            "C"
+          ],
+          "notes": [
+            {
+              "actor": "C",
+              "text": "náznak"
+            },
+            {
+              "actor": "O",
+              "text": "jen stínuje"
+            }
+          ]
+        },
+        {
+          "start": 4.1,
+          "end": 5.1,
+          "open": "right",
+          "title": "Změna směru",
+          "text": "Útočník zabrzdí a běží do otevřené. Obránce rychle zareaguje. Výhodnější postavení si nechal, takže ztratil jen kousek, a začíná sprinterský souboj.",
+          "focus": [
+            "O",
+            "C"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "reaguje, sprint"
+            }
+          ]
+        },
+        {
+          "start": 5.1,
+          "end": 6,
+          "open": "right",
+          "title": "Hod pod tlakem",
+          "text": "Útočník chytá, ale obránce je těsně za ním. Při pomalejším nebo nepřesném hodu má šanci disk sebrat.",
+          "focus": [
+            "O",
+            "C"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "těsně za ním"
+            }
+          ]
+        },
+        {
+          "start": 6,
+          "end": 8,
+          "open": "right",
+          "title": "Z obránce je marker",
+          "text": "Obránce doběhne před útočníka a zavírá levou stranu.",
+          "focus": [
+            "O",
+            "C"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "nový marker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chyba",
+      "title": "D: chyba, stojí před ním",
+      "tracks": {
+        "H": [
+          [0, 16, 40]
+        ],
+        "M": [
+          [0, 15.3, 41.1]
+        ],
+        "C": [
+          [0, 17, 52],
+          [3, 17, 52],
+          [5.8, 27.5, 62],
+          [6.6, 29.3, 64, "stop"]
+        ],
+        "O": [
+          [0, 17.8, 50.4],
+          [3, 17.8, 50.4],
+          [3.6, 18.5, 49.4, "stop"],
+          [6.0, 23.8, 58.6],
+          [7.4, 28.6, 62.8, "stop"]
+        ]
+      },
+      "disc": [
+        {
+          "t": 0,
+          "hold": "H"
+        },
+        {
+          "t": 4.2,
+          "throw": {
+            "from": "H",
+            "type": "forehand",
+            "to": [27.5, 62],
+            "flight": 1.6,
+            "catch": "C"
+          }
+        }
+      ],
+      "phases": [
+        {
+          "start": 0,
+          "end": 3,
+          "open": "right",
+          "title": "Špatné postavení",
+          "text": "Obránce stojí před útočníkem, blíž k disku. Chce sebrat přihrávku k disku, ale prostor za útočníkem nikdo nehlídá.",
+          "focus": [
+            "O",
+            "C"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "CHYBA: před ním"
+            }
+          ]
+        },
+        {
+          "start": 3,
+          "end": 4.2,
+          "open": "right",
+          "title": "Útočník běží od disku",
+          "text": "Obránce čeká běh k disku a vykročí tam. Útočník ale vyrazí na dlouhou. Než se obránce otočí, je útočník pryč.",
+          "focus": [
+            "O",
+            "C"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "krok k disku"
+            },
+            {
+              "actor": "C",
+              "text": "na dlouhou"
+            }
+          ]
+        },
+        {
+          "start": 4.2,
+          "end": 5.8,
+          "open": "right",
+          "title": "Dlouhá",
+          "text": "Rozehrávač hází dlouhý forehand do otevřené. Obránce běží až za útočníkem a k disku se nedostane.",
+          "focus": [
+            "C",
+            "O",
+            "H"
+          ],
+          "notes": [
+            {
+              "actor": "O",
+              "text": "pozdě"
+            }
+          ]
+        },
+        {
+          "start": 5.8,
+          "end": 8,
+          "open": "right",
+          "title": "Co z toho plyne",
+          "text": "Jedna přihrávka a útok je o víc než 20 m dál. Všechno ubránit nejde: běh k disku pustíme, dlouhou ne. Proto obránce stojí za útočníkem.",
+          "focus": [
+            "C",
+            "O"
+          ],
+          "notes": [
+            {
+              "actor": "C",
+              "text": "o 20 m dál"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
