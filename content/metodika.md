@@ -47,7 +47,7 @@ Animace nemá být pěkný film. Má hráčům ukázat **rozhodnutí a načasov�
 4. **Kontrola.** `node --test "tests/*.test.mjs"` spustí validátor. Ten hlásí nadlidské rychlosti, hody, které nemůžou letět tak rychle nebo pomalu, chytače, který není u disku, a díry mezi fázemi.
 5. **Podívat se.** `uv run deedum serve`, pustit při 0,25× i 1×. Otázky: Pochopí junior fázi za 5 sekund? Je jasné, kam se dívat? Odpovídá to tomu, co chceme na tréninku?
 6. **Projít s trenérem**, doladit časy a texty.
-7. **Stránka.** `content/drilly/<nazev>.md` s `template: drill.html` a `drill: <nazev>`, odkaz na titulní stránce. Po pushi do `main` se web sám nasadí.
+7. **Stránka.** `content/drilly/<nazev>.md` s `template: drill.html` a `drill: <nazev>`, karta v části Drilly na titulní stránce. Po pushi do `main` se web sám nasadí.
 
 ## Formát dat
 
